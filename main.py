@@ -7,7 +7,7 @@ import asyncio
 import os
 import re
 import sqlite3
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Optional
 
@@ -264,6 +264,106 @@ def compute_actor_network(articles: list[dict]) -> dict:
     return {"nodes": nodes, "edges": edges}
 
 
+# ── Network history (conflict timelines) ────────────────────────────────────────
+
+def record_network_observations(articles: list[dict]) -> int:
+    """Store each analysed article's actor pairs. Returns rows newly added."""
+    now  = datetime.now(timezone.utc).isoformat()
+    rows = []
+    for a in articles:
+        url = a.get("url", "")
+        if not url or not _is_analyzed(a):
+            continue
+        actors = _detect_actors(a.get("title", "") + " " + a.get("insight", ""))
+        etype  = _edge_type(a)
+        for i in range(len(actors)):
+            for j in range(i + 1, len(actors)):
+                s, t = sorted([actors[i], actors[j]])
+                rows.append((url, s, t, etype, int(a.get("severity", 1) or 1),
+                             a.get("title", ""), a.get("source", ""), now))
+    if not rows:
+        return 0
+    with sqlite3.connect(DB_PATH) as c:
+        before = c.total_changes
+        c.executemany("INSERT OR IGNORE INTO network_observations VALUES (?,?,?,?,?,?,?,?)", rows)
+        c.commit()
+        return c.total_changes - before
+
+
+def _days_ago(n: int) -> str:
+    return (datetime.now(timezone.utc) - timedelta(days=n)).isoformat()
+
+
+def get_conflict_watch(days: int = 30, limit: int = 15) -> list[dict]:
+    """Rank actor pairs by conflict coverage, with a 7-day vs prior-7-day trend."""
+    with sqlite3.connect(DB_PATH) as c:
+        rows = c.execute("""
+            SELECT source, target,
+                   COUNT(*)                                       AS conflict,
+                   SUM(CASE WHEN seen_at >= ? THEN 1 ELSE 0 END)  AS last7,
+                   SUM(CASE WHEN seen_at <  ? AND seen_at >= ? THEN 1 ELSE 0 END) AS prev7,
+                   ROUND(AVG(severity), 1)                        AS avg_sev,
+                   MAX(seen_at)                                   AS latest
+            FROM network_observations
+            WHERE type = 'conflict' AND seen_at >= ?
+            GROUP BY source, target
+            ORDER BY last7 DESC, conflict DESC
+            LIMIT ?
+        """, (_days_ago(7), _days_ago(7), _days_ago(14), _days_ago(days), limit)).fetchall()
+
+        out = []
+        for s, t, conflict, last7, prev7, avg_sev, latest in rows:
+            head = c.execute("""
+                SELECT title, url, outlet FROM network_observations
+                WHERE source=? AND target=? AND type='conflict'
+                ORDER BY severity DESC, seen_at DESC LIMIT 1
+            """, (s, t)).fetchone()
+            daily = dict(c.execute("""
+                SELECT substr(seen_at,1,10), COUNT(*) FROM network_observations
+                WHERE source=? AND target=? AND type='conflict' AND seen_at >= ?
+                GROUP BY 1
+            """, (s, t, _days_ago(14))).fetchall())
+            out.append({
+                "source": s, "target": t, "conflict": conflict,
+                "last7": last7, "prev7": prev7, "avg_severity": avg_sev, "latest": latest,
+                "spark": [daily.get((datetime.now(timezone.utc) - timedelta(days=d)).strftime("%Y-%m-%d"), 0)
+                          for d in range(13, -1, -1)],
+                "headline": {"title": head[0], "url": head[1], "outlet": head[2]} if head else None,
+            })
+    return out
+
+
+def get_pair_timeline(a: str, b: str, days: int = 90) -> dict:
+    """Daily counts by relationship type for one actor pair, plus the evidence."""
+    s, t = sorted([a, b])
+    with sqlite3.connect(DB_PATH) as c:
+        daily = c.execute("""
+            SELECT substr(seen_at,1,10) AS day, type, COUNT(*), MAX(severity)
+            FROM network_observations
+            WHERE source=? AND target=? AND seen_at >= ?
+            GROUP BY day, type ORDER BY day
+        """, (s, t, _days_ago(days))).fetchall()
+        evidence = c.execute("""
+            SELECT title, url, outlet, type, severity, seen_at FROM network_observations
+            WHERE source=? AND target=? AND seen_at >= ?
+            ORDER BY seen_at DESC LIMIT 25
+        """, (s, t, _days_ago(days))).fetchall()
+        first = c.execute("SELECT MIN(seen_at) FROM network_observations").fetchone()[0]
+
+    by_day: dict[str, dict] = {}
+    for day, etype, n, sev in daily:
+        d = by_day.setdefault(day, {"day": day, "conflict": 0, "other": 0, "max_severity": 0})
+        d["conflict" if etype == "conflict" else "other"] += n
+        d["max_severity"] = max(d["max_severity"], sev or 0)
+    return {
+        "source": s, "target": t, "days": days,
+        "history_since": first,
+        "timeline": list(by_day.values()),
+        "evidence": [{"title": r[0], "url": r[1], "outlet": r[2], "type": r[3],
+                      "severity": r[4], "seen_at": r[5]} for r in evidence],
+    }
+
+
 def _is_south_asia(article: dict) -> bool:
     """Check if an article is relevant to South Asia theatre."""
     # Articles tagged South Asia by the feed
@@ -319,6 +419,22 @@ def init_db() -> None:
                 created_at TEXT NOT NULL
             );
             CREATE INDEX IF NOT EXISTS idx_pramaana_usage_created ON pramaana_usage(created_at);
+            -- One row per (article, actor pair). The live feed re-sees the same
+            -- articles on every refresh, so the primary key de-duplicates them
+            -- and seen_at keeps the first time Flashpoint saw the story.
+            CREATE TABLE IF NOT EXISTS network_observations (
+                url      TEXT NOT NULL,
+                source   TEXT NOT NULL,
+                target   TEXT NOT NULL,
+                type     TEXT NOT NULL,
+                severity INTEGER DEFAULT 1,
+                title    TEXT,
+                outlet   TEXT,
+                seen_at  TEXT NOT NULL,
+                PRIMARY KEY (url, source, target)
+            );
+            CREATE INDEX IF NOT EXISTS idx_netobs_pair ON network_observations(source, target, seen_at);
+            CREATE INDEX IF NOT EXISTS idx_netobs_seen ON network_observations(seen_at);
         """)
         try:
             c.execute("ALTER TABLE readings ADD COLUMN regional_json TEXT DEFAULT '{}'")
@@ -1043,6 +1159,13 @@ async def _background_refresh():
         async with _cache_lock:
             try:
                 _cache["data"] = await refresh_data()
+                try:
+                    added = await asyncio.get_event_loop().run_in_executor(
+                        None, record_network_observations, _feed_articles(_cache["data"]))
+                    if added:
+                        print(f"[Flashpoint] Network history: +{added} observations")
+                except Exception as exc:
+                    print(f"[Flashpoint] Network history error: {exc}")
                 print(
                     f"[Flashpoint] Refreshed at "
                     f"{datetime.now(timezone.utc).strftime('%H:%M UTC')} "
@@ -1519,10 +1642,8 @@ async def get_pulse():
     return JSONResponse(content=_cache["data"])
 
 
-@app.get("/api/network")
-async def get_network():
-    """Return actor co-occurrence network derived from cached articles."""
-    data = _cache.get("data", {})
+def _feed_articles(data: dict) -> list[dict]:
+    """Global + South Asia articles from the cache, de-duplicated by URL."""
     seen: set[str] = set()
     combined: list[dict] = []
     for a in data.get("articles", []) + data.get("sa_articles", []):
@@ -1530,7 +1651,27 @@ async def get_network():
         if url not in seen:
             seen.add(url)
             combined.append(a)
-    return JSONResponse(compute_actor_network(combined))
+    return combined
+
+
+@app.get("/api/network")
+async def get_network():
+    """Return actor co-occurrence network derived from cached articles."""
+    return JSONResponse(compute_actor_network(_feed_articles(_cache.get("data", {}))))
+
+
+@app.get("/api/network/conflicts")
+async def get_network_conflicts(days: int = 30):
+    loop = asyncio.get_event_loop()
+    return JSONResponse(await loop.run_in_executor(None, get_conflict_watch, min(max(days, 7), 365)))
+
+
+@app.get("/api/network/timeline")
+async def get_network_timeline(a: str, b: str, days: int = 90):
+    if a not in ACTOR_KEYWORDS or b not in ACTOR_KEYWORDS or a == b:
+        raise HTTPException(400, "a and b must be two different tracked actors")
+    loop = asyncio.get_event_loop()
+    return JSONResponse(await loop.run_in_executor(None, get_pair_timeline, a, b, min(max(days, 7), 365)))
 
 
 @app.get("/api/sarvam/status")

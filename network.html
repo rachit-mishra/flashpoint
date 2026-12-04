@@ -227,6 +227,31 @@
       .sidebar { flex-direction: row; flex-wrap: wrap; }
       .sidebar-card { flex: 1; min-width: 180px; }
     }
+
+    /* ── Conflict Watch ── */
+    .cw-panel { margin-top: 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .cw-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 16px 18px; border-bottom: 1px solid var(--border); }
+    .cw-title { font-size: 17px; font-weight: 700; }
+    .cw-sub { font-family: var(--font-m); font-size: 10px; color: var(--muted); letter-spacing: 0.04em; }
+    .cw-row { display: grid; grid-template-columns: minmax(150px, 1.1fr) 120px 92px minmax(0, 2fr); gap: 16px; align-items: center;
+              padding: 12px 18px; border-bottom: 1px solid var(--border); cursor: pointer; transition: background 0.15s; }
+    .cw-row:last-child { border-bottom: none; }
+    .cw-row:hover { background: var(--surface2); }
+    .cw-pair { font-weight: 600; font-size: 14px; }
+    .cw-pair span { color: var(--muted); font-weight: 400; margin: 0 6px; }
+    .cw-count { font-family: var(--font-m); font-size: 10px; color: var(--muted2); margin-top: 3px; }
+    .cw-trend { font-family: var(--font-m); font-size: 11px; font-weight: 700; }
+    .cw-trend.up { color: #ef4444; } .cw-trend.down { color: #22c55e; } .cw-trend.flat { color: var(--muted2); }
+    .cw-headline { font-size: 12px; color: var(--muted2); line-height: 1.45; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .cw-empty { padding: 28px 18px; font-family: var(--font-m); font-size: 11px; color: var(--muted); line-height: 1.7; }
+    @media (max-width: 760px) { .cw-row { grid-template-columns: 1fr auto; } .cw-row .cw-spark, .cw-row .cw-headline { grid-column: 1 / -1; } }
+
+    /* ── Pair timeline (in drawer) ── */
+    .pair-chart { width: 100%; height: 120px; display: block; }
+    .pair-note { font-family: var(--font-m); font-size: 9.5px; color: var(--muted); line-height: 1.6; }
+    .ev-type { font-family: var(--font-m); font-size: 8.5px; letter-spacing: 0.08em; text-transform: uppercase; padding: 1px 6px; border-radius: 4px; margin-right: 6px; }
+    .conn-row.clickable { cursor: pointer; border-radius: 6px; }
+    .conn-row.clickable:hover { background: var(--surface2); }
   </style>
 </head>
 <body>
@@ -379,6 +404,15 @@
       </div>
     </div>
 
+    <!-- ── CONFLICT WATCH ── -->
+    <div class="cw-panel" id="conflict-watch" style="grid-column: 1 / -1;">
+      <div class="cw-head">
+        <div class="cw-title">Conflict Watch</div>
+        <div class="cw-sub">Actor pairs ranked by conflict coverage this week · click any row for its timeline</div>
+      </div>
+      <div id="cw-list"><div class="cw-empty">Loading…</div></div>
+    </div>
+
   </div>
 </div>
 
@@ -394,6 +428,21 @@
   </div>
   <div class="drawer-body">
     <div id="drawer-loading" class="drawer-loading">GATHERING INTELLIGENCE…</div>
+    <div id="pair-content" style="display:none;">
+      <div>
+        <div class="drawer-section-label">Last 90 days</div>
+        <div class="drawer-stats" id="pair-stats"></div>
+      </div>
+      <div>
+        <div class="drawer-section-label">Daily coverage · red = conflict, grey = other</div>
+        <svg class="pair-chart" id="pair-chart"></svg>
+        <div class="pair-note" id="pair-note"></div>
+      </div>
+      <div>
+        <div class="drawer-section-label">Evidence</div>
+        <div id="pair-evidence"></div>
+      </div>
+    </div>
     <div id="drawer-content" style="display:none;">
       <div>
         <div class="drawer-section-label">Signal Metrics</div>
@@ -544,7 +593,9 @@ function renderGraph(data) {
     .attr('stroke-opacity', e => _edgeOpacity(e))
     .attr('stroke-dasharray', e => e.baseline && e.weight <= 1 ? '4 3' : null)
     .attr('stroke-linecap', 'round')
-    .style('display', e => _edgeVisible(e) ? null : 'none');
+    .style('display', e => _edgeVisible(e) ? null : 'none')
+    .style('cursor', 'pointer')
+    .on('click', (ev, e) => { ev.stopPropagation(); openPair(e.source.id || e.source, e.target.id || e.target); });
 
   // Nodes
   const tip = d3.select('#net-tip');
@@ -649,7 +700,9 @@ function openDrawer(node, data) {
   document.getElementById('drawer-region').textContent = node.region;
   document.getElementById('drawer-region').style.color = REGION_COLOR[node.region] || '#6b7280';
   document.getElementById('drawer-loading').style.display  = 'block';
+  document.getElementById('drawer-loading').textContent    = 'GATHERING INTELLIGENCE…';
   document.getElementById('drawer-content').style.display  = 'none';
+  document.getElementById('pair-content').style.display    = 'none';
   document.getElementById('actor-drawer').classList.add('open');
   document.getElementById('drawer-overlay').classList.add('open');
   document.body.style.overflow = 'hidden';
@@ -693,7 +746,7 @@ function openDrawer(node, data) {
       const TYPE_COLOR = {conflict:'#ef4444',diplomatic:'#3b82f6',economic:'#22c55e',alliance:'#14b8a6'};
       cEl.innerHTML = conns.length
         ? conns.slice(0,8).map(c => `
-            <div class="conn-row">
+            <div class="conn-row clickable" onclick="openPair(${JSON.stringify(node.id).replace(/"/g,'&quot;')}, ${JSON.stringify(c.actor).replace(/"/g,'&quot;')})" title="See ${node.id}–${c.actor} timeline">
               <div class="actor-pip" style="background:${REGION_COLOR[_graphData?.nodes.find(n=>n.id===c.actor)?.region]||'#6b7280'};width:6px;height:6px;border-radius:50%;flex-shrink:0;"></div>
               <span class="conn-actor">${c.actor}</span>
               <span class="conn-type" style="background:${TYPE_COLOR[c.type]||'#6b7280'}22;color:${TYPE_COLOR[c.type]||'#8b95a8'};">${c.type}</span>
@@ -725,6 +778,117 @@ function closeDrawer() {
 
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
 
+
+/* ── Conflict Watch + pair timelines ───────────────────────────────────── */
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TYPE_COLOR_EV = {conflict:'#ef4444',diplomatic:'#3b82f6',economic:'#22c55e',alliance:'#14b8a6'};
+
+function sparkSvg(vals) {
+  const w = 120, h = 26, max = Math.max(...vals, 1), bw = w / vals.length;
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">` +
+    vals.map((v, i) => {
+      const bh = v ? Math.max(2, (v / max) * (h - 2)) : 1;
+      return `<rect x="${i*bw+1}" y="${h-bh}" width="${bw-2}" height="${bh}" rx="1" fill="${v ? '#ef4444' : '#1e2a3a'}" fill-opacity="${v ? 0.45 + 0.55*(v/max) : 1}"/>`;
+    }).join('') + '</svg>';
+}
+
+function trendLabel(last7, prev7) {
+  if (!prev7 && !last7) return ['flat', '—'];
+  if (!prev7) return ['up', 'NEW'];
+  const pct = Math.round((last7 - prev7) / prev7 * 100);
+  if (pct > 15)  return ['up',   `▲ ${pct}%`];
+  if (pct < -15) return ['down', `▼ ${Math.abs(pct)}%`];
+  return ['flat', '● steady'];
+}
+
+async function loadConflictWatch() {
+  const el = document.getElementById('cw-list');
+  try {
+    const rows = await (await fetch('/api/network/conflicts?days=30')).json();
+    if (!rows.length) {
+      el.innerHTML = '<div class="cw-empty">History starts recording now. Every refresh adds the conflict-tagged stories Flashpoint sees,<br>so this list fills in over the next few hours and trends become meaningful after a week.</div>';
+      return;
+    }
+    el.innerHTML = rows.map(r => {
+      const [cls, txt] = trendLabel(r.last7, r.prev7);
+      return `<div class="cw-row" onclick='openPair(${JSON.stringify(r.source)}, ${JSON.stringify(r.target)})'>
+        <div><div class="cw-pair">${esc(r.source)}<span>×</span>${esc(r.target)}</div>
+             <div class="cw-count">${r.last7} this week · ${r.conflict} in 30d · sev ${r.avg_severity}</div></div>
+        <div class="cw-spark" title="Conflict stories per day, last 14 days">${sparkSvg(r.spark)}</div>
+        <div class="cw-trend ${cls}" title="This week vs the week before">${txt}</div>
+        <div class="cw-headline">${r.headline ? esc(r.headline.title) + (r.headline.outlet ? ` <span style="color:var(--muted)">· ${esc(r.headline.outlet)}</span>` : '') : ''}</div>
+      </div>`;
+    }).join('');
+  } catch (e) {
+    el.innerHTML = '<div class="cw-empty">Could not load conflict history.</div>';
+  }
+}
+
+async function openPair(a, b) {
+  document.getElementById('drawer-name').textContent = `${a} — ${b}`;
+  document.getElementById('drawer-region').textContent = 'Relationship timeline';
+  document.getElementById('drawer-region').style.color = 'var(--muted2)';
+  document.getElementById('drawer-content').style.display = 'none';
+  document.getElementById('pair-content').style.display = 'none';
+  const loading = document.getElementById('drawer-loading');
+  loading.textContent = 'LOADING TIMELINE…'; loading.style.display = 'block';
+  document.getElementById('actor-drawer').classList.add('open');
+  document.getElementById('drawer-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+
+  try {
+    const res = await fetch(`/api/network/timeline?a=${encodeURIComponent(a)}&b=${encodeURIComponent(b)}&days=90`);
+    if (!res.ok) throw new Error(res.status);
+    const d = await res.json();
+    const conflict = d.timeline.reduce((n, x) => n + x.conflict, 0);
+    const other    = d.timeline.reduce((n, x) => n + x.other, 0);
+    const peak     = d.timeline.reduce((m, x) => x.conflict > (m?.conflict || 0) ? x : m, null);
+
+    document.getElementById('pair-stats').innerHTML = `
+      <div class="drawer-stat"><span class="drawer-stat-val" style="color:#ef4444">${conflict}</span><span class="drawer-stat-key">Conflict stories</span></div>
+      <div class="drawer-stat"><span class="drawer-stat-val">${other}</span><span class="drawer-stat-key">Other coverage</span></div>
+      <div class="drawer-stat"><span class="drawer-stat-val" style="font-size:13px;">${peak ? new Date(peak.day).toLocaleDateString(undefined,{day:'numeric',month:'short'}) : '—'}</span><span class="drawer-stat-key">Peak conflict day</span></div>`;
+
+    // Chart: one bar per day for the last 90 days
+    const svg = document.getElementById('pair-chart');
+    const W = svg.clientWidth || 340, H = 120, days = 90, bw = W / days;
+    const byDay = Object.fromEntries(d.timeline.map(x => [x.day, x]));
+    const max = Math.max(1, ...d.timeline.map(x => x.conflict + x.other));
+    let bars = '';
+    for (let i = days - 1; i >= 0; i--) {
+      const day = new Date(Date.now() - i * 864e5).toISOString().slice(0, 10);
+      const x = (days - 1 - i) * bw, v = byDay[day];
+      if (!v) continue;
+      const hc = (v.conflict / max) * (H - 14), ho = (v.other / max) * (H - 14);
+      bars += `<rect x="${x}" y="${H-12-hc-ho}" width="${Math.max(bw-1,1)}" height="${ho}" fill="#8b95a8" fill-opacity="0.35"><title>${day}: ${v.other} other</title></rect>`;
+      bars += `<rect x="${x}" y="${H-12-hc}" width="${Math.max(bw-1,1)}" height="${hc}" fill="#ef4444" fill-opacity="0.85"><title>${day}: ${v.conflict} conflict</title></rect>`;
+    }
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.innerHTML = `<line x1="0" y1="${H-12}" x2="${W}" y2="${H-12}" stroke="#1e2a3a"/>${bars}
+      <text x="0" y="${H}" fill="#4b5563" font-size="9" font-family="Space Mono">90d ago</text>
+      <text x="${W}" y="${H}" fill="#4b5563" font-size="9" font-family="Space Mono" text-anchor="end">today</text>`;
+
+    const since = d.history_since ? new Date(d.history_since).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}) : null;
+    document.getElementById('pair-note').textContent = since
+      ? `Recorded since ${since}. Each bar counts stories in Flashpoint's feed that mention both actors. Types are keyword-based, so check the evidence below.`
+      : 'No history recorded yet. It builds up automatically with every refresh.';
+
+    document.getElementById('pair-evidence').innerHTML = d.evidence.length
+      ? d.evidence.map(e => `<div class="drawer-article">
+          <div class="drawer-article-title"><span class="ev-type" style="background:${TYPE_COLOR_EV[e.type]||'#6b7280'}22;color:${TYPE_COLOR_EV[e.type]||'#8b95a8'}">${esc(e.type)}</span><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a></div>
+          <div class="drawer-article-meta">${esc(e.outlet)} · ${new Date(e.seen_at).toLocaleDateString(undefined,{day:'numeric',month:'short'})} · severity ${e.severity}</div>
+        </div>`).join('')
+      : '<span style="font-family:var(--font-m);font-size:10px;color:var(--muted);">No stories mentioning both actors yet.</span>';
+
+    loading.style.display = 'none';
+    document.getElementById('pair-content').style.display = 'flex';
+    document.getElementById('pair-content').style.flexDirection = 'column';
+    document.getElementById('pair-content').style.gap = '20px';
+  } catch (e) {
+    loading.textContent = 'Could not load this timeline.';
+  }
+}
+
 /* ── Boot ──────────────────────────────────────────────────────────────── */
 async function boot() {
   try {
@@ -733,6 +897,7 @@ async function boot() {
     const data = await res.json();
     populateSidebar(data);
     renderGraph(data);
+    loadConflictWatch();
   } catch(e) {
     console.error('Network page error:', e);
     document.getElementById('graph-svg').insertAdjacentHTML('afterend',
