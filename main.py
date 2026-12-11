@@ -44,6 +44,7 @@ DB_PATH  = Path(os.getenv("DB_PATH", str(BASE_DIR / "flashpoint.db")))
 _cache: dict           = {}
 _previous_tension: Optional[int] = None
 _cache_lock            = asyncio.Lock()
+ANALYSIS_DEPTH_PER_FEED = 8      # articles per RSS feed eligible for analysis/metrics
 CACHE_TTL_SECONDS      = 21600  # 6 hours (4 refreshes/day)
 
 # ── Pramaana credibility cache (URL md5 → result) ───────────────────────────
@@ -90,14 +91,15 @@ ACTOR_KEYWORDS: dict[str, list[str]] = {
     "India":        ["india", "indian", "modi", "new delhi"],
     "Pakistan":     ["pakistan", "pakistani", "islamabad"],
     "China":        ["china", "chinese", "beijing", "xi jinping", "pla", "ccp"],
-    "USA":          ["united states", "america", "american", "washington", "pentagon"],
+    "USA":          ["united states", "u.s.", "american", "washington", "pentagon",
+                     "white house", "trump"],
     "Russia":       ["russia", "russian", "moscow", "putin", "kremlin"],
     "Iran":         ["iran", "iranian", "tehran", "khamenei", "irgc"],
     "Israel":       ["israel", "israeli", "tel aviv", "netanyahu", "idf"],
     "Ukraine":      ["ukraine", "ukrainian", "kyiv", "zelensky"],
     "NATO":         ["nato", "north atlantic treaty"],
     "Saudi Arabia": ["saudi", "riyadh", "saudi arabia"],
-    "Turkey":       ["turkey", "turkish", "ankara", "erdogan"],
+    "Turkey":       ["turkey", "türkiye", "turkish", "ankara", "erdogan"],
     "North Korea":  ["north korea", "pyongyang", "kim jong"],
     "Japan":        ["japan", "japanese", "tokyo"],
     "Afghanistan":  ["afghanistan", "taliban", "kabul"],
@@ -130,9 +132,18 @@ _DIPLOMAT_KW  = {"talks","meeting","summit","agreement","deal","treaty","visit",
                   "diplomatic","negotiation","dialogue","ceasefire","accord"}
 
 
+# Whole-word matching (an optional plural "s" allowed), so "pla" no longer fires
+# inside "explosives" and "hamas" no longer fires inside "dhamas".
+_ACTOR_PATTERNS: dict[str, re.Pattern] = {
+    actor: re.compile(r"(?<![\w.])(?:" + "|".join(re.escape(k) for k in kws) + r")s?(?!\w)")
+    for actor, kws in ACTOR_KEYWORDS.items()
+}
+_NOT_USA = re.compile(r"\b(?:latin|south|central)[ -]americans?\b")
+
+
 def _detect_actors(text: str) -> list[str]:
-    tl = text.lower()
-    return [actor for actor, kws in ACTOR_KEYWORDS.items() if any(kw in tl for kw in kws)]
+    tl = _NOT_USA.sub(" ", text.lower())
+    return [actor for actor, pat in _ACTOR_PATTERNS.items() if pat.search(tl)]
 
 
 def _edge_type(article: dict) -> str:
@@ -266,28 +277,79 @@ def compute_actor_network(articles: list[dict]) -> dict:
 
 # ── Network history (conflict timelines) ────────────────────────────────────────
 
+_TAG_RE = re.compile(r"<[^>]+>")
+
+
 def record_network_observations(articles: list[dict]) -> int:
-    """Store each analysed article's actor pairs. Returns rows newly added."""
+    """Store the actor pairs of every fetched article. Returns rows added or upgraded.
+
+    Claude-analysed articles contribute their insight, category and severity.
+    The rest of the feed (most of it) is matched on title + RSS summary with
+    severity 1, so timelines fill without extra AI calls. If a story is first
+    seen unanalysed and analysed in a later refresh, its row is upgraded but
+    keeps its original seen_at.
+    """
     now  = datetime.now(timezone.utc).isoformat()
     rows = []
     for a in articles:
         url = a.get("url", "")
-        if not url or not _is_analyzed(a):
+        if not url:
             continue
-        actors = _detect_actors(a.get("title", "") + " " + a.get("insight", ""))
-        etype  = _edge_type(a)
+        if _is_analyzed(a):
+            text, sev, etype = (a.get("title", "") + " " + a.get("insight", ""),
+                                int(a.get("severity", 1) or 1), _edge_type(a))
+        else:
+            summary = _TAG_RE.sub(" ", a.get("summary", ""))
+            text    = a.get("title", "") + " " + summary
+            sev     = 1
+            etype   = _edge_type({"title": a.get("title", ""), "insight": summary})
+        actors = _detect_actors(text)
         for i in range(len(actors)):
             for j in range(i + 1, len(actors)):
                 s, t = sorted([actors[i], actors[j]])
-                rows.append((url, s, t, etype, int(a.get("severity", 1) or 1),
-                             a.get("title", ""), a.get("source", ""), now))
+                rows.append((url, s, t, etype, sev, a.get("title", ""), a.get("source", ""), now))
     if not rows:
         return 0
     with sqlite3.connect(DB_PATH) as c:
         before = c.total_changes
-        c.executemany("INSERT OR IGNORE INTO network_observations VALUES (?,?,?,?,?,?,?,?)", rows)
+        c.executemany("""
+            INSERT INTO network_observations VALUES (?,?,?,?,?,?,?,?)
+            ON CONFLICT(url, source, target) DO UPDATE
+              SET type = excluded.type, severity = excluded.severity
+              WHERE excluded.severity > network_observations.severity""", rows)
         c.commit()
         return c.total_changes - before
+
+
+def purge_substring_false_positives() -> int:
+    """One-off cleanup of pairs recorded by the old substring matcher.
+
+    A row is removed when the old matcher found an actor in the stored title
+    but whole-word matching does not (e.g. "hamas" inside "dhamas"), plus any
+    China row whose title doesn't name China. Other rows whose actors came from
+    Claude's insight (not stored) can't be re-checked and stay.
+    """
+    def old_hit(actor: str, tl: str) -> bool:
+        return any(kw in tl for kw in ACTOR_KEYWORDS[actor])
+
+    with sqlite3.connect(DB_PATH) as c:
+        c.execute("CREATE TABLE IF NOT EXISTS migrations (name TEXT PRIMARY KEY, ran_at TEXT)")
+        if c.execute("SELECT 1 FROM migrations WHERE name='purge_substring_actors'").fetchone():
+            return 0
+        bad = []
+        for url, s, t, title in c.execute(
+                "SELECT url, source, target, title FROM network_observations").fetchall():
+            tl  = (title or "").lower()
+            now = set(_detect_actors(title or ""))
+            # China's old "pla" keyword also fired inside Claude's insight text
+            # ("place", "plant"), which isn't stored, so require China in the title.
+            if any((old_hit(x, tl) or x == "China") and x not in now for x in (s, t)):
+                bad.append((url, s, t))
+        c.executemany("DELETE FROM network_observations WHERE url=? AND source=? AND target=?", bad)
+        c.execute("INSERT INTO migrations VALUES ('purge_substring_actors', ?)",
+                  (datetime.now(timezone.utc).isoformat(),))
+        c.commit()
+        return len(bad)
 
 
 def _days_ago(n: int) -> str:
@@ -1012,7 +1074,11 @@ async def refresh_data() -> dict:
     global _previous_tension
 
     loop     = asyncio.get_event_loop()
-    articles = await loop.run_in_executor(None, get_all_news)
+    # Read deep into each feed for conflict history; only the top 8 per feed
+    # (the same slice as before) go through analysis and the dashboard metrics.
+    fetched  = await loop.run_in_executor(None, get_all_news, ANALYSIS_DEPTH_PER_FEED * 5)
+    articles = [a for a in fetched if a.get("feed_rank", 0) < ANALYSIS_DEPTH_PER_FEED]
+    history_only = [a for a in fetched if a.get("feed_rank", 0) >= ANALYSIS_DEPTH_PER_FEED]
     # Ensure SA articles get analyzed: take up to 10 SA + up to 20 non-SA
     sa_pool = [a for a in articles if a.get("region") == "South Asia"][:10]
     other_pool = [a for a in articles if a.get("region") != "South Asia"][:20]
@@ -1021,6 +1087,13 @@ async def refresh_data() -> dict:
     analyzed_set = {id(a) for a in to_analyze}
     rest = [a for a in articles if id(a) not in analyzed_set]
     enriched = await loop.run_in_executor(None, analyze_batch, to_analyze + rest, len(to_analyze))
+    # Conflict timelines: record actor pairs from the whole feed, not just the analysed slice
+    try:
+        added = await loop.run_in_executor(None, record_network_observations, enriched + history_only)
+        print(f"[Flashpoint] Network history: +{added} observations "
+              f"from {len(enriched) + len(history_only)} articles")
+    except Exception as exc:
+        print(f"[Flashpoint] Network history error: {exc}")
     # Global brief: use top 12 by severity (not position-biased by SA priority)
     brief_candidates = sorted(
         [a for a in enriched if _is_analyzed(a)],
@@ -1159,13 +1232,6 @@ async def _background_refresh():
         async with _cache_lock:
             try:
                 _cache["data"] = await refresh_data()
-                try:
-                    added = await asyncio.get_event_loop().run_in_executor(
-                        None, record_network_observations, _feed_articles(_cache["data"]))
-                    if added:
-                        print(f"[Flashpoint] Network history: +{added} observations")
-                except Exception as exc:
-                    print(f"[Flashpoint] Network history error: {exc}")
                 print(
                     f"[Flashpoint] Refreshed at "
                     f"{datetime.now(timezone.utc).strftime('%H:%M UTC')} "
@@ -1213,6 +1279,9 @@ async def _daily_digest_loop():
 @app.on_event("startup")
 async def startup_event():
     init_db()
+    removed = purge_substring_false_positives()
+    if removed:
+        print(f"[Flashpoint] Network history: removed {removed} mis-matched actor pairs")
     _seed_pramaana_results()
     asyncio.create_task(_background_refresh())
     asyncio.create_task(_daily_digest_loop())

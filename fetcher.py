@@ -72,8 +72,9 @@ def fetch_rss_news(max_per_feed: int = 8) -> list[dict]:
     for feed_cfg in RSS_FEEDS:
         try:
             feed = feedparser.parse(feed_cfg["url"])
-            for entry in feed.entries[:max_per_feed]:
+            for rank, entry in enumerate(feed.entries[:max_per_feed]):
                 articles.append({
+                    "feed_rank": rank,
                     "title": entry.get("title", "").strip(),
                     "summary": entry.get("summary", entry.get("title", "")).strip(),
                     "url": entry.get("link", ""),
@@ -130,9 +131,9 @@ def infer_coordinates(text: str) -> tuple[float, float] | None:
     return None
 
 
-def get_all_news() -> list[dict]:
+def get_all_news(max_per_feed: int = 8) -> list[dict]:
     """Fetch from all sources and deduplicate."""
-    articles = fetch_rss_news() + fetch_newsapi()
+    articles = fetch_rss_news(max_per_feed) + fetch_newsapi()
     # Attach coordinates
     for a in articles:
         coords = infer_coordinates(a["title"] + " " + a.get("summary", ""))
