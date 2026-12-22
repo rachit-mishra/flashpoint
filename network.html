@@ -249,6 +249,8 @@
     /* ── Pair timeline (in drawer) ── */
     .pair-chart { width: 100%; height: 120px; display: block; }
     .pair-note { font-family: var(--font-m); font-size: 9.5px; color: var(--muted); line-height: 1.6; }
+    .ev-quote { font-size: 11px; color: var(--muted); font-style: italic; margin-top: 3px; line-height: 1.45; }
+    .ev-method { font-family: var(--font-m); font-size: 8.5px; letter-spacing: 0.06em; text-transform: uppercase; }
     .ev-type { font-family: var(--font-m); font-size: 8.5px; letter-spacing: 0.08em; text-transform: uppercase; padding: 1px 6px; border-radius: 4px; margin-right: 6px; }
     .conn-row.clickable { cursor: pointer; border-radius: 6px; }
     .conn-row.clickable:hover { background: var(--surface2); }
@@ -870,13 +872,14 @@ async function openPair(a, b) {
 
     const since = d.history_since ? new Date(d.history_since).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}) : null;
     document.getElementById('pair-note').textContent = since
-      ? `Recorded since ${since}. Each bar counts stories in Flashpoint's feed that mention both actors. Types are keyword-based, so check the evidence below.`
+      ? `Recorded since ${since}. Each bar counts stories in Flashpoint's feed that mention both actors. Each pair is labelled by an AI model that quotes its evidence; uncertain cases are reviewed by an agent that reads the article.`
       : 'No history recorded yet. It builds up automatically with every refresh.';
 
     document.getElementById('pair-evidence').innerHTML = d.evidence.length
       ? d.evidence.map(e => `<div class="drawer-article">
           <div class="drawer-article-title"><span class="ev-type" style="background:${TYPE_COLOR_EV[e.type]||'#6b7280'}22;color:${TYPE_COLOR_EV[e.type]||'#8b95a8'}">${esc(e.type)}</span><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a></div>
-          <div class="drawer-article-meta">${esc(e.outlet)} · ${new Date(e.seen_at).toLocaleDateString(undefined,{day:'numeric',month:'short'})} · severity ${e.severity}</div>
+          ${e.quote ? `<div class="ev-quote">“${esc(e.quote)}”</div>` : ''}
+          <div class="drawer-article-meta">${esc(e.outlet)} · ${new Date(e.seen_at).toLocaleDateString(undefined,{day:'numeric',month:'short'})} · <span class="ev-method" title="${esc(e.rationale)}">${METHOD_LABEL[e.label_method] || 'keyword match'}${e.confidence != null ? ' · ' + Math.round(e.confidence*100) + '% sure' : ''}</span></div>
         </div>`).join('')
       : '<span style="font-family:var(--font-m);font-size:10px;color:var(--muted);">No stories mentioning both actors yet.</span>';
 
@@ -888,6 +891,8 @@ async function openPair(a, b) {
     loading.textContent = 'Could not load this timeline.';
   }
 }
+
+const METHOD_LABEL = { keyword: 'keyword match', llm: 'AI labelled', agent: 'agent reviewed' };
 
 /* ── Boot ──────────────────────────────────────────────────────────────── */
 async function boot() {

@@ -1,0 +1,665 @@
+{
+ "preds": {
+  "0": {
+   "keyword": "diplomacy",
+   "llm": "diplomacy",
+   "llm_conf": 0.8,
+   "llm_grounded": true,
+   "escalated": false,
+   "agent": "diplomacy"
+  },
+  "1": {
+   "keyword": "conflict",
+   "llm": "conflict",
+   "llm_conf": 0.6,
+   "llm_grounded": true,
+   "escalated": true,
+   "agent": "conflict",
+   "agent_conf": 0.8
+  },
+  "2": {
+   "keyword": "cooperation",
+   "llm": "conflict",
+   "llm_conf": 0.95,
+   "llm_grounded": true,
+   "escalated": false,
+   "agent": "conflict"
+  },
+  "3": {
+   "keyword": "conflict",
+   "llm": "conflict",
+   "llm_conf": 0.7,
+   "llm_grounded": true,
+   "escalated": false,
+   "agent": "conflict"
+  },
+  "4": {
+   "keyword": "diplomacy",
+   "llm": "diplomacy",
+   "llm_conf": 0.5,
+   "llm_grounded": true,
+   "escalated": true,
+   "agent": "conflict",
+   "agent_conf": 0.6
+  },
+  "5": {
+   "keyword": "conflict",
+   "llm": "conflict",
+   "llm_conf": 0.85,
+   "llm_grounded": true,
+   "escalated": false,
+   "agent": "conflict"
+  },
+  "6": {
+   "keyword": "diplomacy",
+   "llm": "co_mention",
+   "llm_conf": 0.55,
+   "llm_grounded": true,
+   "escalated": true,
+   "agent": "co_mention",
+   "agent_conf": 0.8
+  },
+  "7": {
+   "keyword": "conflict",
+   "llm": "diplomacy",
+   "llm_conf": 0.6,
+   "llm_grounded": true,
+   "escalated": true,
+   "agent": "diplomacy",
+   "agent_conf": 0.6
+  },
+  "8": {
+   "keyword": "diplomacy",
+   "llm": "not_involved",
+   "llm_conf": 0.9,
+   "llm_grounded": true,
+   "escalated": false,
+   "agent": "not_involved"
+  },
+  "9": {
+   "keyword": "conflict",
+   "llm": "conflict",
+   "llm_conf": 0.85,
+   "llm_grounded": true,
+   "escalated": false,
+   "agent": "conflict"
+  },
+  "10": {
+   "keyword": "conflict",
+   "llm": "conflict",
+   "llm_conf": 0.75,
+   "llm_grounded": true,
+   "escalated": false,
+   "agent": "conflict"
+  },
+  "11": {
+   "keyword": "diplomacy",
+   "llm": "diplomacy",
+   "llm_conf": 0.6,
+   "llm_grounded": true,
+   "escalated": true,
+   "agent": "conflict",
+   "agent_conf": 0.6
+  },
+  "12": {
+   "keyword": "conflict",
+   "llm": "conflict",
+   "llm_conf": 0.85,
+   "llm_grounded": true,
+   "escalated": false,
+   "agent": "conflict"
+  },
+  "13": {
+   "keyword": "diplomacy",
+   "llm": "co_mention",
+   "llm_conf": 0.7,
+   "llm_grounded": true,
+   "escalated": false,
+   "agent": "co_mention"
+  },
+  "14": {
+   "keyword": "cooperation",
+   "llm": "cooperation",
+   "llm_conf": 0.9,
+   "llm_grounded": true,
+   "escalated": false,
+   "agent": "cooperation"
+  },
+  "15": {
+   "keyword": "conflict",
+   "llm": "co_mention",
+   "llm_conf": 0.6,
+   "llm_grounded": true,
+   "escalated": true,
+   "agent": "co_mention",
+   "agent_conf": 0.93
+  },
+  "16": {
+   "keyword": "conflict",
+   "llm": "diplomacy",
+   "llm_conf": 0.5,
+   "llm_grounded": true,
+   "escalated": true,
+   "agent": "diplomacy",
+   "agent_conf": 0.72
+  },
+  "17": {
+   "keyword": "conflict",
+   "llm": "not_involved",
+   "llm_conf": 0.6,
+   "llm_grounded": true,
+   "escalated": true,
+   "agent": "co_mention",
+   "agent_conf": 0.8
+  },
+  "18": {
+   "keyword": "economic",
+   "llm": "conflict",
+   "llm_conf": 0.7,
+   "llm_grounded": true,
+   "escalated": false,
+   "agent": "conflict"
+  },
+  "19": {
+   "keyword": "diplomacy",
+   "llm": "co_mention",
+   "llm_conf": 0.55,
+   "llm_grounded": true,
+   "escalated": true,
+   "agent": "co_mention",
+   "agent_conf": 0.7
+  },
+  "20": {
+   "keyword": "diplomacy",
+   "llm": "co_mention",
+   "llm_conf": 0.6,
+   "llm_grounded": true,
+   "escalated": true,
+   "agent": "co_mention",
+   "agent_conf": 0.6
+  },
+  "21": {
+   "keyword": "diplomacy",
+   "llm": "co_mention",
+   "llm_conf": 0.6,
+   "llm_grounded": true,
+   "escalated": true,
+   "agent": "co_mention",
+   "agent_conf": 0.65
+  },
+  "22": {
+   "keyword": "diplomacy",
+   "llm": "economic",
+   "llm_conf": 0.7,
+   "llm_grounded": true,
+   "escalated": false,
+   "agent": "economic"
+  },
+  "23": {
+   "keyword": "diplomacy",
+   "llm": "diplomacy",
+   "llm_conf": 0.7,
+   "llm_grounded": true,
+   "escalated": false,
+   "agent": "diplomacy"
+  },
+  "24": {
+   "keyword": "diplomacy",
+   "llm": "conflict",
+   "llm_conf": 0.7,
+   "llm_grounded": true,
+   "escalated": false,
+   "agent": "conflict"
+  },
+  "25": {
+   "keyword": "economic",
+   "llm": "economic",
+   "llm_conf": 0.7,
+   "llm_grounded": true,
+   "escalated": false,
+   "agent": "economic"
+  },
+  "26": {
+   "keyword": "conflict",
+   "llm": "conflict",
+   "llm_conf": 0.97,
+   "llm_grounded": true,
+   "escalated": false,
+   "agent": "conflict"
+  },
+  "27": {
+   "keyword": "economic",
+   "llm": "conflict",
+   "llm_conf": 0.6,
+   "llm_grounded": true,
+   "escalated": true,
+   "agent": "conflict",
+   "agent_conf": 0.7
+  },
+  "28": {
+   "keyword": "conflict",
+   "llm": "conflict",
+   "llm_conf": 0.8,
+   "llm_grounded": true,
+   "escalated": false,
+   "agent": "conflict"
+  },
+  "29": {
+   "keyword": "conflict",
+   "llm": "conflict",
+   "llm_conf": 0.97,
+   "llm_grounded": true,
+   "escalated": false,
+   "agent": "conflict"
+  },
+  "30": {
+   "keyword": "conflict",
+   "llm": "conflict",
+   "llm_conf": 0.6,
+   "llm_grounded": true,
+   "escalated": true,
+   "agent": "diplomacy",
+   "agent_conf": 0.7
+  },
+  "31": {
+   "keyword": "diplomacy",
+   "llm": "conflict",
+   "llm_conf": 0.7,
+   "llm_grounded": true,
+   "escalated": false,
+   "agent": "conflict"
+  },
+  "32": {
+   "keyword": "conflict",
+   "llm": "conflict",
+   "llm_conf": 0.6,
+   "llm_grounded": true,
+   "escalated": true,
+   "agent": "conflict",
+   "agent_conf": 0.6
+  },
+  "33": {
+   "keyword": "conflict",
+   "llm": "conflict",
+   "llm_conf": 0.7,
+   "llm_grounded": true,
+   "escalated": false,
+   "agent": "conflict"
+  },
+  "34": {
+   "keyword": "conflict",
+   "llm": "conflict",
+   "llm_conf": 0.97,
+   "llm_grounded": true,
+   "escalated": false,
+   "agent": "conflict"
+  },
+  "35": {
+   "keyword": "conflict",
+   "llm": "conflict",
+   "llm_conf": 0.85,
+   "llm_grounded": true,
+   "escalated": false,
+   "agent": "conflict"
+  },
+  "36": {
+   "keyword": "conflict",
+   "llm": "conflict",
+   "llm_conf": 0.85,
+   "llm_grounded": true,
+   "escalated": false,
+   "agent": "conflict"
+  },
+  "37": {
+   "keyword": "conflict",
+   "llm": "conflict",
+   "llm_conf": 0.8,
+   "llm_grounded": true,
+   "escalated": false,
+   "agent": "conflict"
+  },
+  "38": {
+   "keyword": "conflict",
+   "llm": "conflict",
+   "llm_conf": 0.6,
+   "llm_grounded": true,
+   "escalated": true,
+   "agent": "conflict",
+   "agent_conf": 0.6
+  },
+  "39": {
+   "keyword": "economic",
+   "llm": "co_mention",
+   "llm_conf": 0.6,
+   "llm_grounded": true,
+   "escalated": true,
+   "agent": "co_mention",
+   "agent_conf": 0.7
+  },
+  "40": {
+   "keyword": "conflict",
+   "llm": "conflict",
+   "llm_conf": 0.95,
+   "llm_grounded": true,
+   "escalated": false,
+   "agent": "conflict"
+  },
+  "41": {
+   "keyword": "conflict",
+   "llm": "co_mention",
+   "llm_conf": 0.6,
+   "llm_grounded": true,
+   "escalated": true,
+   "agent": "conflict",
+   "agent_conf": 0.7
+  },
+  "42": {
+   "keyword": "diplomacy",
+   "llm": "economic",
+   "llm_conf": 0.9,
+   "llm_grounded": true,
+   "escalated": false,
+   "agent": "economic"
+  },
+  "43": {
+   "keyword": "cooperation",
+   "llm": "co_mention",
+   "llm_conf": 0.4,
+   "llm_grounded": true,
+   "escalated": true,
+   "agent": "co_mention",
+   "agent_conf": 0.6
+  },
+  "44": {
+   "keyword": "cooperation",
+   "llm": "co_mention",
+   "llm_conf": 0.6,
+   "llm_grounded": true,
+   "escalated": true,
+   "agent": "co_mention",
+   "agent_conf": 0.8
+  },
+  "45": {
+   "keyword": "conflict",
+   "llm": "conflict",
+   "llm_conf": 0.8,
+   "llm_grounded": true,
+   "escalated": false,
+   "agent": "conflict"
+  },
+  "46": {
+   "keyword": "diplomacy",
+   "llm": "economic",
+   "llm_conf": 0.9,
+   "llm_grounded": true,
+   "escalated": false,
+   "agent": "economic"
+  },
+  "47": {
+   "keyword": "conflict",
+   "llm": "diplomacy",
+   "llm_conf": 0.6,
+   "llm_grounded": true,
+   "escalated": true,
+   "agent": "conflict",
+   "agent_conf": 0.7
+  },
+  "48": {
+   "keyword": "diplomacy",
+   "llm": "co_mention",
+   "llm_conf": 0.6,
+   "llm_grounded": true,
+   "escalated": true,
+   "agent": "co_mention",
+   "agent_conf": 0.6
+  },
+  "49": {
+   "keyword": "conflict",
+   "llm": "diplomacy",
+   "llm_conf": 0.6,
+   "llm_grounded": true,
+   "escalated": true,
+   "agent": "diplomacy",
+   "agent_conf": 0.6
+  },
+  "50": {
+   "keyword": "diplomacy",
+   "llm": "co_mention",
+   "llm_conf": 0.8,
+   "llm_grounded": true,
+   "escalated": false,
+   "agent": "co_mention"
+  },
+  "51": {
+   "keyword": "conflict",
+   "llm": "co_mention",
+   "llm_conf": 0.5,
+   "llm_grounded": true,
+   "escalated": true,
+   "agent": "co_mention",
+   "agent_conf": 0.7
+  },
+  "52": {
+   "keyword": "conflict",
+   "llm": "cooperation",
+   "llm_conf": 0.85,
+   "llm_grounded": true,
+   "escalated": false,
+   "agent": "cooperation"
+  },
+  "53": {
+   "keyword": "cooperation",
+   "llm": "diplomacy",
+   "llm_conf": 0.85,
+   "llm_grounded": true,
+   "escalated": false,
+   "agent": "diplomacy"
+  },
+  "54": {
+   "keyword": "conflict",
+   "llm": "not_involved",
+   "llm_conf": 0.7,
+   "llm_grounded": true,
+   "escalated": false,
+   "agent": "not_involved"
+  },
+  "55": {
+   "keyword": "diplomacy",
+   "llm": "cooperation",
+   "llm_conf": 0.8,
+   "llm_grounded": true,
+   "escalated": false,
+   "agent": "cooperation"
+  },
+  "56": {
+   "keyword": "conflict",
+   "llm": "conflict",
+   "llm_conf": 0.6,
+   "llm_grounded": true,
+   "escalated": true,
+   "agent": "cooperation",
+   "agent_conf": 0.6
+  },
+  "57": {
+   "keyword": "diplomacy",
+   "llm": "economic",
+   "llm_conf": 0.95,
+   "llm_grounded": true,
+   "escalated": false,
+   "agent": "economic"
+  },
+  "58": {
+   "keyword": "conflict",
+   "llm": "co_mention",
+   "llm_conf": 0.5,
+   "llm_grounded": true,
+   "escalated": true,
+   "agent": "co_mention",
+   "agent_conf": 0.8
+  },
+  "59": {
+   "keyword": "diplomacy",
+   "llm": "diplomacy",
+   "llm_conf": 0.7,
+   "llm_grounded": true,
+   "escalated": false,
+   "agent": "diplomacy"
+  },
+  "60": {
+   "keyword": "diplomacy",
+   "llm": "diplomacy",
+   "llm_conf": 0.6,
+   "llm_grounded": true,
+   "escalated": true,
+   "agent": "diplomacy",
+   "agent_conf": 0.8
+  },
+  "61": {
+   "keyword": "conflict",
+   "llm": "diplomacy",
+   "llm_conf": 0.55,
+   "llm_grounded": true,
+   "escalated": true,
+   "agent": "conflict",
+   "agent_conf": 0.7
+  },
+  "62": {
+   "keyword": "diplomacy",
+   "llm": "economic",
+   "llm_conf": 0.6,
+   "llm_grounded": true,
+   "escalated": true,
+   "agent": "economic",
+   "agent_conf": 0.6
+  },
+  "63": {
+   "keyword": "diplomacy",
+   "llm": "diplomacy",
+   "llm_conf": 0.6,
+   "llm_grounded": true,
+   "escalated": true,
+   "agent": "diplomacy",
+   "agent_conf": 0.7
+  },
+  "64": {
+   "keyword": "conflict",
+   "llm": "diplomacy",
+   "llm_conf": 0.6,
+   "llm_grounded": true,
+   "escalated": true,
+   "agent": "conflict",
+   "agent_conf": 0.65
+  },
+  "65": {
+   "keyword": "diplomacy",
+   "llm": "conflict",
+   "llm_conf": 0.9,
+   "llm_grounded": true,
+   "escalated": false,
+   "agent": "conflict"
+  },
+  "66": {
+   "keyword": "economic",
+   "llm": "co_mention",
+   "llm_conf": 0.5,
+   "llm_grounded": true,
+   "escalated": true,
+   "agent": "co_mention",
+   "agent_conf": 0.85
+  },
+  "67": {
+   "keyword": "conflict",
+   "llm": "co_mention",
+   "llm_conf": 0.45,
+   "llm_grounded": true,
+   "escalated": true,
+   "agent": "co_mention",
+   "agent_conf": 0.55
+  },
+  "68": {
+   "keyword": "diplomacy",
+   "llm": "diplomacy",
+   "llm_conf": 0.6,
+   "llm_grounded": true,
+   "escalated": true,
+   "agent": "diplomacy",
+   "agent_conf": 0.72
+  },
+  "69": {
+   "keyword": "cooperation",
+   "llm": "diplomacy",
+   "llm_conf": 0.8,
+   "llm_grounded": true,
+   "escalated": false,
+   "agent": "diplomacy"
+  },
+  "70": {
+   "keyword": "conflict",
+   "llm": "conflict",
+   "llm_conf": 0.6,
+   "llm_grounded": true,
+   "escalated": true,
+   "agent": "conflict",
+   "agent_conf": 0.72
+  },
+  "71": {
+   "keyword": "conflict",
+   "llm": "not_involved",
+   "llm_conf": 0.6,
+   "llm_grounded": true,
+   "escalated": true,
+   "agent": "co_mention",
+   "agent_conf": 0.6
+  },
+  "72": {
+   "keyword": "conflict",
+   "llm": "co_mention",
+   "llm_conf": 0.6,
+   "llm_grounded": true,
+   "escalated": true,
+   "agent": "co_mention",
+   "agent_conf": 0.88
+  },
+  "73": {
+   "keyword": "diplomacy",
+   "llm": "co_mention",
+   "llm_conf": 0.7,
+   "llm_grounded": true,
+   "escalated": false,
+   "agent": "co_mention"
+  },
+  "74": {
+   "keyword": "conflict",
+   "llm": "conflict",
+   "llm_conf": 0.6,
+   "llm_grounded": true,
+   "escalated": true,
+   "agent": "co_mention",
+   "agent_conf": 0.6
+  },
+  "75": {
+   "keyword": "economic",
+   "llm": "economic",
+   "llm_conf": 0.55,
+   "llm_grounded": true,
+   "escalated": true,
+   "agent": "economic",
+   "agent_conf": 0.6
+  }
+ },
+ "cost": {
+  "llm_usd": 0.0037869,
+  "agent_usd": 1.473966,
+  "web_fetches": 35,
+  "tokens": {
+   "claude-haiku-5-5": [
+    8199,
+    5934
+   ],
+   "agent:claude-sonnet-5-5": [
+    654518,
+    16493
+   ]
+  }
+ }
+}

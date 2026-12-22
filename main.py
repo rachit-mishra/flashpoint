@@ -45,7 +45,10 @@ _cache: dict           = {}
 _previous_tension: Optional[int] = None
 _cache_lock            = asyncio.Lock()
 ANALYSIS_DEPTH_PER_FEED = 8      # articles per RSS feed eligible for analysis/metrics
-CACHE_TTL_SECONDS      = 21600  # 6 hours (4 refreshes/day)
+# One refresh a day, timed just before the 07:00 UTC digest so it goes out on
+# fresh data. (A refresh also runs once at startup to fill the cache.)
+REFRESH_HOUR_UTC, REFRESH_MINUTE_UTC = 6, 30
+FEED_HISTORY_DEPTH     = 200    # read whole RSS feeds for conflict history
 
 # ── Pramaana credibility cache (URL md5 → result) ───────────────────────────
 _pramaana_cache: dict = {}
@@ -307,15 +310,18 @@ def record_network_observations(articles: list[dict]) -> int:
         for i in range(len(actors)):
             for j in range(i + 1, len(actors)):
                 s, t = sorted([actors[i], actors[j]])
-                rows.append((url, s, t, etype, sev, a.get("title", ""), a.get("source", ""), now))
+                rows.append((url, s, t, etype, sev, a.get("title", ""), a.get("source", ""), now,
+                             _TAG_RE.sub(" ", a.get("summary", ""))[:1000]))
     if not rows:
         return 0
     with sqlite3.connect(DB_PATH) as c:
         before = c.total_changes
         c.executemany("""
-            INSERT INTO network_observations VALUES (?,?,?,?,?,?,?,?)
+            INSERT INTO network_observations
+              (url, source, target, type, severity, title, outlet, seen_at, summary)
+            VALUES (?,?,?,?,?,?,?,?,?)
             ON CONFLICT(url, source, target) DO UPDATE
-              SET type = excluded.type, severity = excluded.severity
+              SET type = excluded.type, severity = excluded.severity, label_method = NULL
               WHERE excluded.severity > network_observations.severity""", rows)
         c.commit()
         return c.total_changes - before
@@ -406,7 +412,8 @@ def get_pair_timeline(a: str, b: str, days: int = 90) -> dict:
             GROUP BY day, type ORDER BY day
         """, (s, t, _days_ago(days))).fetchall()
         evidence = c.execute("""
-            SELECT title, url, outlet, type, severity, seen_at FROM network_observations
+            SELECT title, url, outlet, type, severity, seen_at,
+                   label_method, confidence, evidence, rationale FROM network_observations
             WHERE source=? AND target=? AND seen_at >= ?
             ORDER BY seen_at DESC LIMIT 25
         """, (s, t, _days_ago(days))).fetchall()
@@ -422,7 +429,9 @@ def get_pair_timeline(a: str, b: str, days: int = 90) -> dict:
         "history_since": first,
         "timeline": list(by_day.values()),
         "evidence": [{"title": r[0], "url": r[1], "outlet": r[2], "type": r[3],
-                      "severity": r[4], "seen_at": r[5]} for r in evidence],
+                      "severity": r[4], "seen_at": r[5],
+                      "label_method": r[6] or "keyword", "confidence": r[7],
+                      "quote": r[8] or "", "rationale": r[9] or ""} for r in evidence],
     }
 
 
@@ -498,6 +507,15 @@ def init_db() -> None:
             CREATE INDEX IF NOT EXISTS idx_netobs_pair ON network_observations(source, target, seen_at);
             CREATE INDEX IF NOT EXISTS idx_netobs_seen ON network_observations(seen_at);
         """)
+        # LLM relationship labels (relations.py); NULL label_method = not yet labelled
+        for col in ("summary TEXT", "label_method TEXT", "confidence REAL",
+                    "evidence TEXT", "rationale TEXT"):
+            try:
+                c.execute(f"ALTER TABLE network_observations ADD COLUMN {col}")
+            except sqlite3.OperationalError:
+                pass
+        c.execute("CREATE INDEX IF NOT EXISTS idx_netobs_unlabelled "
+                  "ON network_observations(label_method, seen_at)")
         try:
             c.execute("ALTER TABLE readings ADD COLUMN regional_json TEXT DEFAULT '{}'")
         except Exception:
@@ -1070,13 +1088,55 @@ def compute_category_articles(articles: list[dict]) -> dict:
 
 # ── Data refresh ────────────────────────────────────────────────────────────────
 
+LABEL_STORIES_PER_REFRESH = int(os.getenv("RELATION_STORIES_PER_REFRESH", "400"))
+
+
+def label_unlabelled_pairs() -> dict | None:
+    """Send not-yet-labelled pairs (newest first) through relations.label_and_store.
+
+    Runs after every refresh. New stories are labelled the same day; the
+    keyword-only backlog from before this feature drains a few hundred
+    stories per refresh.
+    """
+    if not os.getenv("ANTHROPIC_API_KEY"):
+        return None
+    import relations
+    with sqlite3.connect(DB_PATH) as c:
+        urls = [r[0] for r in c.execute("""
+            SELECT url FROM network_observations WHERE label_method IS NULL
+            GROUP BY url ORDER BY MAX(seen_at) DESC LIMIT ?""", (LABEL_STORIES_PER_REFRESH,))]
+        if not urls:
+            return None
+        stories: dict[str, dict] = {}
+        unjudgeable: list[tuple] = []
+        q = ",".join("?" * len(urls))
+        for url, s, t, title, summary in c.execute(f"""
+                SELECT url, source, target, title, summary FROM network_observations
+                WHERE label_method IS NULL AND url IN ({q})""", urls):
+            text = (title or "") + ("\n" + summary if summary else "")
+            st = stories.setdefault(url, {"key": url, "title": title, "text": text,
+                                          "pairs": [], "present": set(_detect_actors(text))})
+            if {s, t} <= st["present"]:
+                st["pairs"].append((s, t))
+            else:
+                # Actor came from text we no longer hold (Claude's insight, or an
+                # older row with no stored summary): the labeller can't judge it
+                # from what's here, so keep the keyword label.
+                unjudgeable.append((url, s, t))
+        c.executemany("UPDATE network_observations SET label_method='keyword' "
+                      "WHERE url=? AND source=? AND target=?", unjudgeable)
+        c.commit()
+    todo = [st for st in stories.values() if st["pairs"]]
+    return relations.label_and_store(DB_PATH, todo) if todo else None
+
+
 async def refresh_data() -> dict:
     global _previous_tension
 
     loop     = asyncio.get_event_loop()
     # Read deep into each feed for conflict history; only the top 8 per feed
     # (the same slice as before) go through analysis and the dashboard metrics.
-    fetched  = await loop.run_in_executor(None, get_all_news, ANALYSIS_DEPTH_PER_FEED * 5)
+    fetched  = await loop.run_in_executor(None, get_all_news, FEED_HISTORY_DEPTH)
     articles = [a for a in fetched if a.get("feed_rank", 0) < ANALYSIS_DEPTH_PER_FEED]
     history_only = [a for a in fetched if a.get("feed_rank", 0) >= ANALYSIS_DEPTH_PER_FEED]
     # Ensure SA articles get analyzed: take up to 10 SA + up to 20 non-SA
@@ -1227,6 +1287,15 @@ async def refresh_data() -> dict:
 
 # ── Background cache refresh loop ───────────────────────────────────────────────
 
+def _seconds_until_next_refresh() -> float:
+    now  = datetime.now(timezone.utc)
+    next_ = now.replace(hour=REFRESH_HOUR_UTC, minute=REFRESH_MINUTE_UTC, second=0, microsecond=0)
+    if next_ <= now:
+        next_ += timedelta(days=1)
+    print(f"[Flashpoint] Next refresh at {next_.strftime('%Y-%m-%d %H:%M UTC')}")
+    return (next_ - now).total_seconds()
+
+
 async def _background_refresh():
     while True:
         async with _cache_lock:
@@ -1245,7 +1314,13 @@ async def _background_refresh():
         #     await _scan_for_new_receipts()
         # except Exception as exc:
         #     print(f"[Receipts] Scan error in loop: {exc}")
-        await asyncio.sleep(CACHE_TTL_SECONDS)
+        try:
+            summary = await asyncio.get_event_loop().run_in_executor(None, label_unlabelled_pairs)
+            if summary:
+                print(f"[Relations] {summary}")
+        except Exception as exc:
+            print(f"[Relations] labelling error: {exc}")
+        await asyncio.sleep(_seconds_until_next_refresh())
 
 
 async def _daily_digest_loop():

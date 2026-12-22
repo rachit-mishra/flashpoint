@@ -1,0 +1,534 @@
+{
+ "0": {
+  "relation": "diplomacy",
+  "confidence": 0.93,
+  "evidence": "“I have a very good relationship with Kim Jong-un, and that’s a very good thing. It’s a very positive thing, and I guess a meeting is going to be scheduled sometime next year,” Trump told reporters as he began a meeting with South Korean President Lee Jae Myung.",
+  "rationale": "The article is about US President Trump saying he plans a leader-level summit with North Korea's Kim Jong-un next year and describing their relationship as good. Planning a summit between the two leaders is diplomatic engagement. It isn't conflict, and it isn't a joint operation either. The threat to withdraw troops is aimed at South Korea, not North Korea. The fetched article text was short, possibly cut off, but the core claim matches the headline.",
+  "read_article": true
+ },
+ "1": {
+  "relation": "conflict",
+  "confidence": 0.75,
+  "evidence": "Headline: \"North Korea blasts Japan’s ‘conspiratorial way’ to build nuclear submarines\"; article: \"Japan is strengthening its military posture to acquire pre-emptive attack capabilities in its move to a new “war state”, North Korea’s state media said on Friday\" and \"North Korea has reacted harshly to any moves by Japan to modernise its military posture\"",
+  "rationale": "The story is about North Korea's state media attacking Japan over its new security plan and its push to build nuclear submarines. Calling Japan a 'war state' and saying it is building submarines in a 'conspiratorial way' is a public verbal confrontation between the two countries. No physical clash is reported, and there are no talks or negotiations that would make this diplomacy. The relationship between the two is the main subject, so co_mention does not fit. I label it conflict, at moderate confidence, because the hostility is verbal only. The page fetched, but only the opening paragraphs came through readably.",
+  "read_article": true
+ },
+ "2": {
+  "relation": "conflict",
+  "confidence": 0.95,
+  "evidence": "\"Pakistan on Saturday strongly condemned the Indian Border Security Force's (BSF) 'unprovoked firing' along the Kasur border, which resulted in the death of a Pakistani citizen, and called on the Indian government to conduct an immediate, transparent and impartial investigation\"",
+  "rationale": "I read the full article. Its central event is hostile: India's Border Security Force fired across the Kasur border and killed a Pakistani farmer. Pakistan's Foreign Office condemned the firing and pushed back against India's accusations, saying India's claims were an attempt to hide 'state-terrorism.' There is also a diplomatic side, since Pakistan issued a formal statement and asked for an investigation. But that statement is a response to a deadly border shooting, so the main relationship between the two countries here is conflict.",
+  "read_article": true
+ },
+ "3": {
+  "relation": "diplomacy",
+  "confidence": 0.6,
+  "evidence": "Headline: \"India Condemns Israeli Strike That Killed 4 UN Peacekeepers, Calls For Probe\"",
+  "rationale": "I couldn't fetch the article (url_not_allowed), so this label is based on the headline alone. The headline describes India officially condemning an Israeli strike and calling for an investigation. That is a diplomatic statement aimed at Israel's actions. It is not a hostile action or confrontation between India and Israel, since the strike killed UN peacekeepers and did not target India. Because a condemnation is a critical verbal stance, it could arguably be read as a mild confrontation, so confidence is moderate.",
+  "read_article": false
+ },
+ "4": {
+  "relation": "conflict",
+  "confidence": 0.6,
+  "evidence": "Trump’s Iran dilemma: Is ‘no war, no peace’ working?",
+  "rationale": "I couldn't fetch the article (web_fetch returned url_not_allowed), so this label rests on the headline alone. The headline is about US policy toward Iran under Trump, framed as a 'no war, no peace' standoff. That points to a hostile confrontation between the two states rather than an active negotiation or a cooperative relationship, so I chose conflict. Confidence is moderate because the full piece might focus on diplomacy, such as the state of talks, which would make diplomacy the better label.",
+  "read_article": false
+ },
+ "5": {
+  "relation": "conflict",
+  "confidence": 0.68,
+  "evidence": "Headline: \"Hamas accuses Israel's Eisenkot of 'blatant disregard' for Gaza ceasefire\"",
+  "rationale": "I couldn't fetch the article (web_fetch returned url_not_allowed), so this label is based on the headline only. The headline shows Hamas directly accusing an Israeli leader of violating the Gaza ceasefire. That is a hostile confrontation between the two parties, set in the Gaza war and its ceasefire, so it counts as conflict. Confidence is moderate because the full text might frame this mainly as diplomacy over the ceasefire terms.",
+  "read_article": false
+ },
+ "6": {
+  "relation": "co_mention",
+  "confidence": 0.8,
+  "evidence": "Headline: \"Myanmar genocide ruling sparks German row with ICJ over arms supplies to Israel\"",
+  "rationale": "I couldn't fetch the article (url_not_allowed), so this label is based on the headline alone. The story links two separate cases. The ICJ genocide ruling concerns Myanmar, and the dispute is between Germany and the ICJ over German arms supplies to Israel. The headline shows nothing about Israel and Myanmar dealing with each other. They appear together only because one ruling has implications for the other case, so they are co-mentioned.",
+  "read_article": false
+ },
+ "7": {
+  "relation": "diplomacy",
+  "confidence": 0.6,
+  "evidence": "‘Nonsense’: Zelenskyy reacts as Trump says Putin wants to end war but Ukraine doesn't",
+  "rationale": "The article could not be fetched (url_not_allowed), so this label is based only on the headline. In the headline, the US president comments on the Russian president's willingness to end the war, which places US–Russia relations within peace-diplomacy framing. The main story is Zelenskyy's rebuttal, but Trump's statement is still a diplomatic assessment of Putin's position, so diplomacy fits better than co_mention. Confidence is moderate because the full text was not available.",
+  "read_article": false
+ },
+ "8": {
+  "relation": "not_involved",
+  "confidence": 0.85,
+  "evidence": "Headline: \"India vs. Sri Lanka first ODI: Kusal and Rathnayake’s tons trump Rohit and Kohli’s\"",
+  "rationale": "I couldn't fetch the article (url_not_allowed), so this label is based on the headline and URL alone. The story is a match report on a cricket ODI between India and Sri Lanka. Nothing in the headline or URL mentions the USA, so the USA keyword match looks wrong. There is no political or other relationship between Sri Lanka and the USA in this story.",
+  "read_article": false
+ },
+ "9": {
+  "relation": "conflict",
+  "confidence": 0.5,
+  "evidence": "Headline: \"Israeli attacks kill 4 in Gaza as Eisenkot continues Netanyahu’s policies\"",
+  "rationale": "I couldn't read the article because web_fetch returned the error 'url_not_allowed', so this label rests on the headline alone. The headline describes Israeli military attacks that killed people in Gaza, where Hamas is the opposing armed party. That makes hostile action between the two the most likely relation. However, the headline doesn't name Hamas. The article may mention Hamas only in passing, for example in background on the ceasefire, so the real relation could be co_mention. Confidence is moderate for that reason.",
+  "read_article": false
+ },
+ "10": {
+  "relation": "conflict",
+  "confidence": 0.85,
+  "evidence": "Headline: \"Japan puts long-range missiles in Hokkaido as Russia threatens countermeasures\". Article: \"went ahead despite opposition from local residents and warnings of retaliation from Moscow, raising the prospect of increased Russian military activity near Japanese territory\"; Koizumi \"said Moscow's concerns about the Type 25 Hyper Velocity Gliding Projectile were 'unfounded'.\"",
+  "rationale": "I read the article, but only its opening paragraphs were available. The story is about a military standoff between the two countries. Japan placed counterstrike missiles in Hokkaido, close to Russia. Moscow warned it would retaliate, and analysts expect more Russian military activity near Japan. Japan's defence minister called Russia's concerns 'unfounded'. There was no fighting, so this is a confrontation made of threats and a military build-up. That still fits 'conflict', meaning hostile action or confrontation. It is not 'diplomacy', because the two sides are not negotiating. My confidence is a little below certain because no shots were fired.",
+  "read_article": true
+ },
+ "11": {
+  "relation": "diplomacy",
+  "confidence": 0.6,
+  "evidence": "\"The huddle with Zelensky came after Trump refused to invite Ukraine to the G20 meeting in Miami – where Russian President Vladimir Putin delivered a video address and US officials were seen schmoozing with Moscow’s representative.\" The article also says EU leaders backed Zelensky \"after the latest broadside from US President Donald Trump.\"",
+  "rationale": "The article is mainly about the EU backing Ukraine. Where it touches US–Ukraine relations, it describes a diplomatic snub: Trump refused to invite Ukraine to the G20 summit the US hosted in Miami. That makes this a diplomatic matter. The relationship is clearly negative, but there is no military or coercive confrontation between the two countries, so I chose diplomacy over conflict. A 'conflict' label is a reasonable alternative because of the 'broadside' wording, which is why confidence is moderate. The fetched page was paywalled and cut off after the opening paragraphs, so this judgment rests on the headline, the subheadline and the lead.",
+  "read_article": true
+ },
+ "12": {
+  "relation": "not_involved",
+  "confidence": 0.55,
+  "evidence": "Headline: \"Gaza family mourns mother and daughter killed in Israeli strike\"",
+  "rationale": "I couldn't fetch the article (web_fetch returned url_not_allowed), so this label is based only on the headline. The headline describes an Israeli strike that killed civilians, a mother and daughter in Gaza. It does not mention Hamas or describe Hamas taking part in any confrontation. Hamas may come up only as background in the video (for example, the wider war or a ceasefire), which suggests the keyword match was wrong. I can't verify this without the text. If Hamas is named only as background, the label should be co_mention instead, so confidence is moderate.",
+  "read_article": false
+ },
+ "13": {
+  "relation": "not_involved",
+  "confidence": 0.75,
+  "evidence": "Headline: \"American man explains why Britain needs Indian immigrants\"",
+  "rationale": "The article could not be fetched (url_not_allowed), so I used the headline and URL slug only. The story is about Britain's reliance on Indian immigrants. The USA comes in only because the commentator is described as an \"American man\". The US as a state does not act, and the story says nothing about India–US relations. The keyword match came from that nationality descriptor, so the USA is not really an actor in this story.",
+  "read_article": false
+ },
+ "14": {
+  "relation": "cooperation",
+  "confidence": 0.72,
+  "evidence": "\"Pakis­tan and China agreed on Thu­rsday to further deepen their strategic maritime cooperation in the Indian Ocean, identifying port development, maritime sec­urity, energy and technology as the areas of focus.\"",
+  "rationale": "I read the full article. It covers the 6th round of the Pakistan-China dialogue on maritime cooperation, held in Islamabad and co-chaired by foreign ministry officials from both countries. The result is an agreement to deepen strategic cooperation on maritime security, port development, oil and gas, technology, disaster management and fisheries. The two sides also agreed to \"further strengthen bilateral cooperation.\" The setting is diplomatic talks, but the story is about the substance: both countries committing to deepen security and infrastructure cooperation. That makes cooperation a better fit than diplomacy, though diplomacy is a reasonable second choice. There is nothing hostile between the two.",
+  "read_article": true
+ },
+ "15": {
+  "relation": "co_mention",
+  "confidence": 0.93,
+  "evidence": "\"From welcoming Ukrainian President Volodymyr Zelensky to courting ties in Saudi Arabia and meeting Indian leader Narendra Modi, Prince William is emerging as an increasingly important diplomatic figure for Britain.\"",
+  "rationale": "I read the full article. It is about Prince William's diplomatic role for Britain. India and Ukraine each come up only in their separate dealings with the UK: William received Zelensky at Kensington Palace, and he met Modi during a trip to India. The article says nothing about any interaction between India and Ukraine themselves.",
+  "read_article": true
+ },
+ "16": {
+  "relation": "diplomacy",
+  "confidence": 0.8,
+  "evidence": "US President Donald Trump’s special envoy ⁠Steve Witkoff has been stalling wrongful detention designations of Americans jailed in Russia, according to three people familiar with the matter, as he presses Moscow to negotiate an end to its war in Ukraine. ... out of concern that such action could anger Moscow and make it less willing to cooperate in his peace effort",
+  "rationale": "The story is about how the US government is managing its dealings with Russia. Its envoy is reportedly holding back a diplomatic and legal step on Americans detained in Russia so that Moscow keeps working with him on Ukraine peace talks. Russia's jailing of Americans is a point of friction, but the story centres on diplomatic strategy and negotiation, not a hostile act or confrontation. The fetched text cut off after the first few paragraphs, so this label is based on the lede, the subheadline and the headline.",
+  "read_article": true
+ },
+ "17": {
+  "relation": "co_mention",
+  "confidence": 0.9,
+  "evidence": "\"work to dismantle Hamas' military and governmental power\" ... \"Eisenkot may be more in sync with Trump on holding off on renewed full-scale hostilities with Iran to give economic pressure time to work\"",
+  "rationale": "I read the full article. Hamas and Iran each come up only in relation to Israel and the US: Hamas in Israel's plan to dismantle it and the push for its disarmament, Iran in Israeli and US strategy on hostilities and economic pressure. The article never connects Hamas and Iran directly, so this is co_mention.",
+  "read_article": true
+ },
+ "18": {
+  "relation": "economic",
+  "confidence": 0.72,
+  "evidence": "\"The US Congress stepped up efforts to tighten Beijing’s access to advanced semiconductors by passing a sweeping export-control bill on Monday and sending it to President Donald Trump for his signature, amid heightened tensions over Nvidia and allegations of chip diversion to China.\" ... \"The measure would tighten controls on advanced chip exports to China ... it requires licences for certain advanced semiconductors, prohibits sales of the most powerful chips to specified Chinese entities\"",
+  "rationale": "I fetched the article, but the text cut off after the first few paragraphs. The story is mainly about a US trade measure aimed at China: Congress passed export controls that limit China's access to advanced chips. That makes the two countries' relationship the central subject, and the action is an economic restriction (licences and bans on chip sales). It isn't a military or physical confrontation, and it isn't diplomacy or cooperation. Because the measure is clearly adversarial, conflict is a reasonable alternative label, so confidence is moderate.",
+  "read_article": true
+ },
+ "19": {
+  "relation": "co_mention",
+  "confidence": 0.7,
+  "evidence": "Headline: \"3 Nepalese UN Peacekeepers In Syria Killed In Israeli Shelling, Indian Soldiers Safe\"",
+  "rationale": "I couldn't fetch the article (url_not_allowed), so this label is based on the headline alone. The hostile act is Israeli shelling that killed Nepalese UN peacekeepers. India appears only because its own peacekeepers were nearby and are reported safe. The headline describes no confrontation, cooperation or diplomatic exchange between India and Israel. Both actors appear, but the story is not about their relationship.",
+  "read_article": false
+ },
+ "20": {
+  "relation": "co_mention",
+  "confidence": 0.55,
+  "evidence": "Headline: \"US House passes resolution recognising Indian-Americans' contributions\" (URL slug: \"helped-build-a-stronger-america\")",
+  "rationale": "The article could not be fetched (url_not_allowed), so this label is based only on the headline and URL. The story is about a domestic US legislative act honouring Indian-Americans, a diaspora group within the US. The country of India seems to come up only through the diaspora's heritage, not through any interaction between the Indian and US governments. Resolutions like this sometimes mention US-India ties, which could make it diplomacy, but nothing visible here shows India and the USA dealing with each other directly. Confidence is moderate because the full text wasn't available.",
+  "read_article": false
+ },
+ "21": {
+  "relation": "co_mention",
+  "confidence": 0.6,
+  "evidence": "\"Three Russians employed at Bangladesh's first nuclear power plant died from cardiovascular conditions over 10 days, police have said, prompting Moscow to reinforce its medical specialists at the site.\" / \"Some 30,000 Russians work at the Rooppur nuclear plant, built with the help of Russian state nuclear corporation Rosatom.\"",
+  "rationale": "I read the full article. It is about Russian workers dying of health problems at the Rooppur plant in Bangladesh. Bangladeshi police report the deaths, and Rosatom says it will fly in more Russian medical staff. The plant being built with Russian help shows an economic and cooperative tie in the background. But the story is not about how the two countries relate. There is no new deal, talks, dispute or joint action between the governments. Neither side reports any problem with the plant, and the deaths are put down to heart conditions and the hot climate. Both countries are central to the story, but their relationship is not its subject, so co_mention fits best. Economic is a close second because the plant is a Russia-built project.",
+  "read_article": true
+ },
+ "22": {
+  "relation": "diplomacy",
+  "confidence": 0.6,
+  "evidence": "\"Moscow, which must approve the transfer, was a party to the talks, he added.\" ... \"We are in close consultation with the Russian side on how to move the matter forward,\" he told reporters on his return flight from the G20 summit in Florida.",
+  "rationale": "I fetched the article, but only the opening section was readable; the rest appears to be behind a paywall. In that section, Turkey is negotiating to resell to Indonesia the Russian-made S-400 systems it bought in 2019. Russia must approve the transfer, and Erdogan says Turkey is in close consultation with Moscow. What links the two countries here is government-to-government talks and approval over the transfer, which fits diplomacy best. The arms trade behind it gives it an economic side, so economic is a reasonable second choice. Nothing in the readable text shows hostility between Russia and Turkey.",
+  "read_article": true
+ },
+ "23": {
+  "relation": "diplomacy",
+  "confidence": 0.8,
+  "evidence": "Headline: \"India Concludes 2026 BRICS Chairship, Formally Hands Gavel To China\"",
+  "rationale": "I couldn't fetch the article (error: url_not_allowed), so this label is based only on the headline. The headline describes India formally passing the BRICS chairship to China. That is a direct diplomatic exchange between the two countries inside a multilateral body. It shows no hostility and no trade or economic deal. Confidence is lower because I couldn't check the body text.",
+  "read_article": false
+ },
+ "24": {
+  "relation": "conflict",
+  "confidence": 0.55,
+  "evidence": "Headline: \"Eisenkot says Israel won't leave Gaza for 'foreseeable future'\"",
+  "rationale": "I couldn't fetch the article (web_fetch returned url_not_allowed), so this label is based on the headline alone. The headline says Israel will keep its military presence in Gaza indefinitely. That only makes sense in the context of the Israel–Hamas war, where the stated aim of staying is to stop Hamas from coming back. That points to a hostile relationship between the two. However, the headline does not name Hamas, so I can't confirm how the article itself presents Hamas. That is why confidence is moderate; if the article only mentions Hamas in passing, co_mention would be the alternative label.",
+  "read_article": false
+ },
+ "25": {
+  "relation": "economic",
+  "confidence": 0.6,
+  "evidence": "Headline: \"Iran’s authorities defiant as US eyes squeezed Chinese oil exports\"",
+  "rationale": "I couldn't fetch the article (url_not_allowed), so this label is based on the headline alone. The headline most likely refers to Iran's oil exports to China, which the US is trying to cut off through sanctions. On that reading, the China–Iran link is an oil trade relationship, so I labelled it economic. There is no sign of hostility or diplomatic talks between China and Iran. The US pressure is a separate matter between the US and each of them. Confidence is moderate because the phrase 'Chinese oil exports' is ambiguous and I couldn't check the article text.",
+  "read_article": false
+ },
+ "26": {
+  "relation": "conflict",
+  "confidence": 0.85,
+  "evidence": "Headline: \"Ukraine launches fresh attack on Kerch bridge as Russia-Europe tensions rise\"",
+  "rationale": "I couldn't fetch the article (web_fetch returned url_not_allowed), so this label is based on the headline alone. The headline says Ukraine attacked the Kerch bridge. The bridge is Russian-controlled infrastructure linking Russia to occupied Crimea, so this is a hostile military action by Ukraine against Russia. That makes the relation conflict. Confidence is a bit lower because I couldn't check the full text.",
+  "read_article": false
+ },
+ "27": {
+  "relation": "economic",
+  "confidence": 0.55,
+  "evidence": "Headline: \"Two Indian companies, their three officials target of U.S. Iran-related sanctions\"",
+  "rationale": "I couldn't fetch the article (url_not_allowed), so this label is based only on the headline. The headline says the U.S. put sanctions on two private Indian companies and three of their officials. The sanctions are over Iran-related trade, so this is an economic, coercive measure against Indian businesses. It is not a confrontation between the U.S. and the Indian government. That is why I chose economic rather than conflict. Confidence is moderate because I couldn't read the article, and some coding schemes would class sanctions as conflict.",
+  "read_article": false
+ },
+ "28": {
+  "relation": "conflict",
+  "confidence": 0.6,
+  "evidence": "Headline: \"Israeli strikes in Gaza kill seven, health officials say, after Eisenkot meets Board of Peace\"",
+  "rationale": "I couldn't fetch the article. The fetch returned url_not_allowed, and a retry without the query string hit the tool limit. So this label rests on the headline alone. The headline describes Israeli military strikes in Gaza that killed seven people. Hamas governs Gaza, and 'health officials' in these reports usually means the Hamas-run health ministry, so the story is most likely about hostilities between Israel and Hamas. The headline never names Hamas, though. If Hamas only appears in the article as background, the right label could be co_mention instead, so confidence is moderate.",
+  "read_article": false
+ },
+ "29": {
+  "relation": "conflict",
+  "confidence": 0.9,
+  "evidence": "Headline: \"Live: Ukraine launches new attack on key bridge to Crimea, Russia says\"",
+  "rationale": "I couldn't read the article because web_fetch returned url_not_allowed, so this label is based on the headline alone. The headline is clear enough to decide: it reports a Ukrainian military attack on the key bridge to Crimea, which Russia controls, as Russia describes it. That is hostile action between the two actors, so the relation is conflict. Confidence is slightly lower because the live blog's other entries couldn't be checked.",
+  "read_article": false
+ },
+ "30": {
+  "relation": "diplomacy",
+  "confidence": 0.7,
+  "evidence": "Headline: \"India condemns ‘accidental’ Israeli strike on UN post in Syria; three Nepalese personnel killed\"",
+  "rationale": "The article could not be fetched (url_not_allowed), so this label is based on the headline only. India is not a target or a party to the strike. Its involvement is an official statement condemning Israel's strike on a UN post in Syria. That is a verbal diplomatic response to Israel's action, not a hostile act between the two countries, so the best fit is diplomacy (critical in tone) rather than conflict. The strike itself involves Israel, the UN and the Nepalese peacekeepers, not India.",
+  "read_article": false
+ },
+ "31": {
+  "relation": "conflict",
+  "confidence": 0.7,
+  "evidence": "Headline: \"Wary China warns Japan on nuclear weapons after Tokyo revises defence policy\"; article: \"Beijing said on Friday that it would watch Tokyo’s next steps closely after Japan’s cabinet approved revisions to three key security documents\" and \"China warned that Japan’s non-nuclear obligations were absolute and could not be sidestepped.\"",
+  "rationale": "I fetched the article, but the returned text stopped after the opening paragraphs, so this label is based on the headline and lede. The story is directly about China and Japan. China is responding with hostility to Japan's revised defence policy and its plan to decide whether to acquire nuclear-powered submarines. China says it will watch Tokyo's next steps closely and warns that Japan's non-nuclear obligations cannot be sidestepped. That is a verbal confrontation over military policy, not talks or cooperation. It goes through diplomatic channels (the foreign ministry), so 'diplomacy' is a reasonable alternative label. I chose 'conflict' because the story centres on a warning in a security dispute.",
+  "read_article": true
+ },
+ "32": {
+  "relation": "conflict",
+  "confidence": 0.6,
+  "evidence": "Headline: \"Estonia questions whether Nato ready to fend off Russian threat by 2030\"",
+  "rationale": "I couldn't read the article. The fetch returned 'url_not_allowed', and a retry without the query string hit the tool-use limit. This label rests on the headline alone. The headline sets the two actors against each other: Russia is called a threat, and the question is whether NATO is ready to 'fend off' that threat. That is a confrontational military and security relationship, not a passing mention of both. The story probably describes a threat and deterrence posture rather than an actual clash, so confidence is moderate.",
+  "read_article": false
+ },
+ "33": {
+  "relation": "co_mention",
+  "confidence": 0.5,
+  "evidence": "Headline: \"Iran war live: Araghchi arrives in Libya; Houthi drone downed near Riyadh\"",
+  "rationale": "I couldn't read the article because the fetch returned 'url_not_allowed', so this label is based only on the headline. The headline has two separate items. One is Iran's foreign minister Araghchi visiting Libya. The other is a Houthi drone shot down near Riyadh, which stands for Saudi Arabia. The Houthis are usually described as Iran-backed, but the headline does not say Iran was involved in the drone incident. So both actors appear, but nothing here shows any direct hostile, cooperative, diplomatic or economic interaction between Iran and Saudi Arabia. The full live blog might link Iran to the drone, which is why confidence is limited.",
+  "read_article": false
+ },
+ "34": {
+  "relation": "conflict",
+  "confidence": 0.97,
+  "evidence": "Headline: \"Russia kills 4 in Ukraine as Kyiv attacks Crimea’s Kerch Bridge with drones and missiles\"; Article: \"Ukraine fired more than 200 drones and missiles in the latest assault on the already-damaged bridge\" and \"“The enemy has once again attacked the Crimean Bridge,” Aksyonov said\"",
+  "rationale": "Both sides carry out hostile military actions against each other in this story. Russia killed four people in Ukraine, and Ukraine launched more than 200 drones and missiles at the Kerch Bridge, which is controlled by Russia. The article mentions an upcoming Christmas ceasefire, but the story is about the attacks, not talks. The fetched text was cut off after the first few paragraphs, but the headline and the part that came through are enough to decide.",
+  "read_article": true
+ },
+ "35": {
+  "relation": "conflict",
+  "confidence": 0.85,
+  "evidence": "Headline: \"UN says Israel and Hezbollah may have committed war crimes in Lebanon conflict\"",
+  "rationale": "I couldn't fetch the article (error: url_not_allowed), so this label is based on the headline alone. The headline says Israel and Hezbollah are on opposite sides of an armed conflict in Lebanon, and that the UN is looking at possible war crimes by both. Since the story centers on their hostilities, the relation is conflict. Confidence is a little lower because I couldn't check the full text.",
+  "read_article": false
+ },
+ "36": {
+  "relation": "conflict",
+  "confidence": 0.85,
+  "evidence": "\"The Israeli military claims the attacks targeted fighters and has named at least 20 of the dead as Hamas men.\" Also: Eisenkot stressed \"the importance of demilitarising the territory and dismantling Hamas' capabilities\"",
+  "rationale": "I read the full article. Its main subject is Israeli shelling in Gaza, which hit a UN aid centre. It reports that Israel's military says its attacks targeted fighters and names at least 20 of the dead as Hamas members. It also says Israel's prime minister is pushing to disarm Hamas and dismantle its capabilities. These are hostile actions and stated aims aimed by Israel at Hamas. The article notes that Egypt mediates between the two, but that is background. The main relationship described is conflict.",
+  "read_article": true
+ },
+ "37": {
+  "relation": "conflict",
+  "confidence": 0.6,
+  "evidence": "Headline: \"Pakistan and India summon diplomats over border incident\"",
+  "rationale": "I couldn't fetch the article (web_fetch returned url_not_allowed), so this label is based only on the headline. Both India and Pakistan are the main actors. Each side summoning the other's diplomats is a diplomatic act, but here it is a protest over a 'border incident', so the story is about a confrontation between the two countries. I chose conflict over diplomacy for that reason. Confidence is moderate because diplomacy is also a reasonable label, and I couldn't check the article for what the border incident actually was.",
+  "read_article": false
+ },
+ "38": {
+  "relation": "conflict",
+  "confidence": 0.9,
+  "evidence": "North Korea’s threat to put Japanese long-range missile sites in Hokkaido in its nuclear crosshairs ... Pyongyang went a step further by threatening to target the sites with its strategic weapons.",
+  "rationale": "I read the article, though the fetched text cut off after the opening paragraphs. Those paragraphs show North Korea openly threatening Japan. A senior North Korean official, Kim Jong-sik, issued a statement threatening to target Japan's newly deployed hypervelocity missile sites at Camp Kamifurano in Hokkaido with strategic weapons. That is a direct, hostile confrontation between the two actors. The article's wider focus is on Seoul's leverage in talks with Trump, but the relationship it describes between Japan and North Korea is clearly a conflict.",
+  "read_article": true
+ },
+ "39": {
+  "relation": "co_mention",
+  "confidence": 0.6,
+  "evidence": "Headline: \"Why have sanctions failed to make Iran and Russia back down?\"",
+  "rationale": "The article couldn't be fetched (url_not_allowed), so this label is based on the headline alone. The headline puts Iran and Russia side by side as two separate targets of Western sanctions. It is about why sanctions have failed against each of them, not about how the two countries deal with each other. The segment may discuss Iran and Russia working together or trading to get around sanctions, but I couldn't check that, so the label is co_mention with moderate confidence.",
+  "read_article": false
+ },
+ "40": {
+  "relation": "conflict",
+  "confidence": 0.88,
+  "evidence": "Headline: \"Russia suspends rail traffic on Kerch bridge after Ukraine’s latest strike\"",
+  "rationale": "I couldn't fetch the article (the URL was not allowed), so this label is based only on the headline. The headline says Ukraine carried out a military strike that led Russia to suspend rail traffic on the Kerch bridge. That is hostile action between the two actors, so the relation is conflict. Confidence is a little lower because I couldn't read the full text.",
+  "read_article": false
+ },
+ "41": {
+  "relation": "conflict",
+  "confidence": 0.72,
+  "evidence": "\"Japan has overhauled its security and defence strategies a year ahead of schedule in a shift set to further escalate tensions with China.\" Subheadline: \"As Japan speeds up military transformation and eases post-war restraints, China warns about 'neo-militarism' and flags nuclear obligations\"",
+  "rationale": "I fetched the article, but the text cuts off after the first few paragraphs. The part I could read is about Japan's military buildup, which the headline says 'could challenge China'. The article says the change will 'further escalate tensions with China', and the subheadline says Beijing warned about 'neo-militarism'. That makes this a military rivalry and confrontation between the two countries, not cooperation or ordinary diplomacy. No fighting is reported, so the confrontation is about military plans and warnings, and I lowered my confidence for that reason. 'Diplomacy' is a possible second choice because China's response is a verbal warning.",
+  "read_article": true
+ },
+ "42": {
+  "relation": "economic",
+  "confidence": 0.8,
+  "evidence": "Modi in Brussels: What’s on the agenda as EU, India set to sign trade deal?",
+  "rationale": "I couldn't fetch the article because the fetch returned 'url_not_allowed', so this label is based only on the headline. The headline says the EU and India are about to sign a trade deal during Modi's visit to Brussels. That puts the economic relationship at the centre of the story. The visit has a diplomatic side, but the headline's focus is the trade agreement, so 'economic' fits best.",
+  "read_article": false
+ },
+ "43": {
+  "relation": "co_mention",
+  "confidence": 0.6,
+  "evidence": "PM Modi four-nation tour LIVE: PM on the way to Brussels after concluding U.S. visit",
+  "rationale": "I couldn't fetch the article (error: url_not_allowed), so this label is based only on the headline. The headline describes stops on PM Modi's tour: the U.S. visit has ended and he is heading to Brussels, where the EU is based. Both actors appear only as places on India's itinerary. Nothing in the headline shows an EU–U.S. interaction, so the relationship between the two isn't the subject. Confidence is moderate because the live-updates page might mention EU–U.S. topics I couldn't check.",
+  "read_article": false
+ },
+ "44": {
+  "relation": "co_mention",
+  "confidence": 0.6,
+  "evidence": "Headline: \"India and EU sign 'mother of all deals' as Trump reshapes global trade\"",
+  "rationale": "The article could not be fetched (url_not_allowed), so this label is based only on the headline. The story is about a trade deal between India and the EU. The US appears only as background: Trump is changing global trade. The headline says nothing direct about how India and the US deal with each other. The full article may cover US tariffs on India as part of the reason for the deal, which would make the 'economic' label more fitting, so confidence is moderate.",
+  "read_article": false
+ },
+ "45": {
+  "relation": "conflict",
+  "confidence": 0.6,
+  "evidence": "Headline: \"Romania accuses Russia of attacking three cargo ships in Nato country's waters\"",
+  "rationale": "I couldn't fetch the article (url_not_allowed), so this label is based on the headline alone. The headline describes alleged Russian attacks on ships in the waters of a NATO member, Romania. It stresses that these are \"Nato country's waters\", which presents the incident as a hostile Russian act on alliance territory. NATO appears only as a description of Romania, though, and the headline doesn't say whether NATO itself responded. That is why confidence is moderate; if the article doesn't cover NATO's own reaction, co_mention would also be a reasonable label.",
+  "read_article": false
+ },
+ "46": {
+  "relation": "economic",
+  "confidence": 0.9,
+  "evidence": "Prime Minister Shehbaz Sharif on Saturday said Pakistan was keen to expand trade and business relations with Russia and the Republic of Tatarstan... around 20 Pakistani companies and 28 firms from Tatarstan and Russia would participate in the roundtable in Kazan on Dec 23",
+  "rationale": "I read the full article. It is about Pakistan trying to expand trade and business ties with Russia, and with Tatarstan in particular. That includes a business roundtable in Kazan between Pakistani firms and Russian/Tatarstan firms, aimed at boosting exports and investment. It mentions a diplomatic follow-up to a leaders' meeting, but the main focus is commercial, so the relation is economic.",
+  "read_article": true
+ },
+ "47": {
+  "relation": "conflict",
+  "confidence": 0.6,
+  "evidence": "Headline: \"Zelensky accuses Trump of 'taking Russia's side' after meeting EU chiefs\"",
+  "rationale": "I couldn't read the article because the fetch returned 'url_not_allowed', so this label is based only on the headline. In it, Ukraine's leader (Zelensky) publicly accuses the US leader (Trump) of siding with Russia, Ukraine's enemy in the war. That is a direct verbal confrontation between the two actors, not cooperation or a simple co-mention. I chose conflict, meaning a non-violent, verbal confrontation. Diplomacy is also plausible because the dispute is likely about peace-talk positions, which is why confidence is only moderate.",
+  "read_article": false
+ },
+ "48": {
+  "relation": "economic",
+  "confidence": 0.6,
+  "evidence": "Headline: \"Where will Trump’s Tripp route in Central Asia’s South Caucasus take China?\" Subhead: \"The 42km link will plug into a bigger rail network in a region where Beijing and Washington have expanding interests.\" OG title: \"After G20, a rail link backing gives US boost in region of interest to China.\"",
+  "rationale": "The fetch returned only the opening of the article, probably because of the paywall, so this label rests on the headline, subhead and first paragraphs. The story looks at how a US-backed trade and rail corridor (Tripp) affects China, given that both countries have growing economic interests in Central Asia and the South Caucasus. That is about the relationship between the two, but in terms of trade, infrastructure and competition for influence. The available text shows no hostile action, cooperation or direct diplomatic contact between them, so economic fits best. Because the full body was not visible, confidence is moderate.",
+  "read_article": true
+ },
+ "49": {
+  "relation": "diplomacy",
+  "confidence": 0.55,
+  "evidence": "Headline: \"Divisions over Ukraine overshadow Trump's G20 summit\"",
+  "rationale": "I couldn't read the article because the fetch returned url_not_allowed, so this label is based on the headline alone. The headline says diplomatic disagreements about Ukraine are overshadowing a G20 summit hosted by Trump (the US). That points to diplomatic talks involving the US about Ukraine, not hostile action between the two countries. I can't tell how directly Ukraine itself takes part, so it could be a co_mention instead, and confidence is moderate.",
+  "read_article": false
+ },
+ "50": {
+  "relation": "co_mention",
+  "confidence": 0.8,
+  "evidence": "India Beats US, China With World's Largest AI Talent Pool. There's A Catch",
+  "rationale": "I couldn't fetch the article (url_not_allowed), so this label is based on the headline alone. The headline compares the size of AI talent pools across India, the US and China. It's a ranking, not a report of any conflict, cooperation, diplomacy or economic exchange between China and India, so both actors appear without the story being about their relationship.",
+  "read_article": false
+ },
+ "51": {
+  "relation": "co_mention",
+  "confidence": 0.6,
+  "evidence": "Headline: \"Why Turkey and Central Asia are joining a US-backed route around Russia and Iran\". Body: \"Turkish President Recep Tayyip Erdogan signed the Trump Route for International Peace and Prosperity (TRIPP) Accords Declaration at a ceremony on the sidelines of the G20 summit in Florida\"",
+  "rationale": "The fetched article was cut off after the first few paragraphs. In the part I could read, Iran appears only in the headline and keywords. That part is about Turkey, Kazakhstan and Uzbekistan signing the US-backed TRIPP corridor accords, which concern Armenia and the South Caucasus. Iran is mentioned only as a country the route goes around. The readable text shows no direct dealings, trade, talks or hostility between Turkey and Iran. Turkey joining a route that bypasses Iran hints at economic competition, but the visible story is not about the Turkey–Iran relationship, so co_mention fits best. Confidence is moderate because the rest of the article may discuss Iran further.",
+  "read_article": true
+ },
+ "52": {
+  "relation": "cooperation",
+  "confidence": 0.8,
+  "evidence": "Headline: \"Trump administration reportedly moves to send Israel $7bn in offensive weapons\"",
+  "rationale": "I couldn't fetch the article (error: url_not_allowed), so this label is based only on the headline. The headline says the US government is sending weapons to Israel, which is military support between the two actors. I labelled it cooperation rather than economic because the main point is the transfer of offensive weapons, not trade. It could have been labelled economic if the article treats this mainly as an arms sale.",
+  "read_article": false
+ },
+ "53": {
+  "relation": "diplomacy",
+  "confidence": 0.93,
+  "evidence": "In their “warm and cordial” meeting, Dar and Prince Faisal underscored the “special bond between Pakistan and Saudi Arabia”, the FO said. ... The two leaders reaffirmed their commitment to further strengthening the strategic partnership between the two countries through close cooperation and regular consultations at all levels.",
+  "rationale": "I read the full article. It reports a bilateral meeting between Pakistan's foreign minister, Ishaq Dar, and Saudi Arabia's foreign minister, Prince Faisal bin Farhan, held alongside the R4+E4 ministerial meeting in Berlin. They reaffirmed their partnership and expressed solidarity, but the story describes no concrete joint action. That makes this a diplomatic exchange between officials rather than cooperation or an economic deal.",
+  "read_article": true
+ },
+ "54": {
+  "relation": "co_mention",
+  "confidence": 0.85,
+  "evidence": "India’s main opposition leader spoke of his country’s need for Israeli weaponry – as well as his unease over the war in Gaza and the Hamas attacks that triggered it.",
+  "rationale": "The article is about India's political elite and their reliance on Israeli arms, centred on Rahul Gandhi's remarks. Hamas comes up only as background, as the group whose attacks triggered the Gaza war. Nothing in the text describes any direct conflict, cooperation, diplomatic or economic interaction between Hamas and India. The fetched text was cut off after the opening paragraphs (likely a paywall). The part I could read and the article metadata both point to co_mention.",
+  "read_article": true
+ },
+ "55": {
+  "relation": "cooperation",
+  "confidence": 0.6,
+  "evidence": "Headline: \"White House accused of ‘bypassing Congress’ in $6bn arms sale to Israel\"",
+  "rationale": "I couldn't fetch the article (the URL returned url_not_allowed), so this label is based only on the headline. The headline describes the US government selling $6bn of weapons to Israel. I read that as the US giving an ally military support, so I labelled it cooperation. Because it is an arms sale, it could also count as economic. The main conflict in the headline is inside the US, between the White House and Congress. It is not between the US and Israel.",
+  "read_article": false
+ },
+ "56": {
+  "relation": "cooperation",
+  "confidence": 0.72,
+  "evidence": "Pakistan had also drawn attention to India’s collusion with the Afghan Taliban to perpetuate terrorism, saying the evidence emerging from the Reko Diq attack confirmed that the Afghan Taliban provided operational and logistical support to Fitna al Hindustan… \"This was an act of Indian transnational terrorism that was being handled from Afghanistan.\"",
+  "rationale": "I read the full article. Pakistani officials, the DG ISPR and the foreign secretary, claim that India and Afghanistan worked together on the Reko Diq attack, calling it an \"India-Afghanistan nexus\" and \"collusion.\" The attack itself was against Pakistan, so the hostility runs from these two actors toward Pakistan, not between India and Afghanistan. What the story says about the pair is that they cooperated, so I labeled it cooperation. Confidence is moderate because this cooperation is only alleged by Pakistan, and neither India nor Afghanistan confirms it in the article.",
+  "read_article": true
+ },
+ "57": {
+  "relation": "economic",
+  "confidence": 0.9,
+  "evidence": "\"Mother Of All Deals\": India Signs Free-Trade Agreement With European Union",
+  "rationale": "I couldn't fetch the article (url_not_allowed), so this label is based on the headline alone. The headline is clear: India signing a free-trade agreement with the European Union is a direct economic deal between the two actors. That makes the relation economic, not just diplomacy or cooperation in general.",
+  "read_article": false
+ },
+ "58": {
+  "relation": "co_mention",
+  "confidence": 0.62,
+  "evidence": "\"The two blocs — the R4 consisting of Pakistan, Turkiye, Egypt and Saudi Arabia, and the E4 consisting of France, Italy, Germany and the United Kingdom — held a ministerial meeting in Berlin\" ... \"They expressed concern over the US-Iran conflict and reiterated their support for ongoing diplomatic efforts to prevent further escalation in the Gulf\"",
+  "rationale": "I read the full article. Saudi Arabia appears as one of eight countries at an R4+E4 meeting in Berlin. Iran comes up only as a party to the US-Iran conflict, which the group discussed. The article reports no direct contact, talks or hostile action between Saudi Arabia and Iran. Saudi Arabia is never named in connection with Iran apart from the group as a whole. The text that mentions Saudi Arabia by name is about the Saudi-led maritime coalition and Houthi attacks on Saudi Arabia, not Iran. One could argue for 'diplomacy', since the group backs diplomatic efforts in the Gulf. But those efforts are about the US-Iran dispute, not about relations between Saudi Arabia and Iran. So both countries appear in the story, but it isn't about their relationship.",
+  "read_article": true
+ },
+ "59": {
+  "relation": "diplomacy",
+  "confidence": 0.8,
+  "evidence": "\"At the summit – which all three sides hailed as 'historic' – President Xi Jinping and his counterparts Vladimir Putin and Donald Trump issued a 'peace declaration', pledging to work together on issues ranging from reform of the United Nations to energy flows.\" ... \"Each country pushed hard for its own priorities, according to three people familiar with the negotiations\"",
+  "rationale": "The fetched article was cut off after its opening paragraphs, behind the paywall. Those paragraphs describe the first-ever trilateral summit of Xi, Putin and Trump in Shenzhen and the negotiations behind their joint peace declaration. China and Russia are both direct parties to that summit and the text. The article says the three sides pushed competing priorities, but that is a negotiation, not hostile action, so the China–Russia relation here is diplomacy. Confidence is limited because the article was incomplete. The visible text gives no China–Russia-specific details, and any disagreements described are among all three powers.",
+  "read_article": true
+ },
+ "60": {
+  "relation": "diplomacy",
+  "confidence": 0.7,
+  "evidence": "Headline: \"Bangladesh-India ties bigger than any individual: Minister\"",
+  "rationale": "I couldn't fetch the article (url_not_allowed), so this label is based only on the headline. The headline has a minister describing the bilateral relationship between Bangladesh and India as more important than any one person. That is official comment on state-to-state ties, so it counts as diplomacy. It does not describe hostile action, a joint operation or an economic deal. The 'individual' is probably a reference to a contentious figure, likely Sheikh Hasina, but that can't be confirmed without the article text.",
+  "read_article": false
+ },
+ "61": {
+  "relation": "conflict",
+  "confidence": 0.55,
+  "evidence": "Headline: \"Zelensky gets EU show of support after Trump broadside\"",
+  "rationale": "I couldn't read the article because the fetch returned url_not_allowed, so this label rests on the headline alone. The headline says Trump (USA) aimed a 'broadside', meaning a sharp verbal attack, at Zelensky (Ukraine). The EU support is presented as a reaction to that attack. This is verbal hostility between the two actors' leaders, which fits the 'confrontation' part of the conflict definition. However, it is rhetoric, not a hostile action, and the story's main subject is the EU's backing of Zelensky. For that reason, diplomacy (strained diplomatic relations) is a plausible alternative, and confidence is moderate.",
+  "read_article": false
+ },
+ "62": {
+  "relation": "economic",
+  "confidence": 0.7,
+  "evidence": "\"Russian President Vladimir Putin gave his seal of approval on Monday for the start of natural gas production at a giant Arctic gas field that had been expected to feed exports to China but will now meet domestic needs of Russian consumers. Moscow and Beijing have been in talks over the 2,600km (1,616 miles) Power of Siberia 2 pipeline for years, but have yet to conclude a firm agreement including pricing and other issues.\"",
+  "rationale": "I read the full article, which is short (about one minute to read). It is about Russia starting production at the Kharasavey gas field on the Yamal peninsula. The only part that involves China is economic: the gas was originally meant for export to China, and the Power of Siberia 2 pipeline deal is still unsettled over pricing and other terms. So the Russia–China angle is an energy-trade relationship that has stalled, not a hostile or diplomatic one. Confidence is moderate because the article is mainly about Russia's domestic production, and China comes up only as background on the trade deal, which makes co_mention a possible alternative label.",
+  "read_article": true
+ },
+ "63": {
+  "relation": "diplomacy",
+  "confidence": 0.72,
+  "evidence": "Headline: \"India-Bangladesh water treaty set to expire with no deal in sight\"",
+  "rationale": "I couldn't read the article because the fetch returned url_not_allowed, so this label rests on the headline alone. The story is about a bilateral water-sharing treaty between India and Bangladesh (likely the Ganges Water Treaty) that is about to expire without a renewal agreement. That makes it a matter of state-to-state negotiation over a treaty, which fits diplomacy. The headline points to a stalemate, not hostile action or confrontation, so conflict doesn't fit. Confidence is moderate because the body may add details I couldn't check.",
+  "read_article": false
+ },
+ "64": {
+  "relation": "diplomacy",
+  "confidence": 0.6,
+  "evidence": "Headline: \"‘Nonsense’: Zelenskyy reacts as Trump says Putin wants to end war but Ukraine doesn't\"",
+  "rationale": "I couldn't read the article because the fetch returned 'url_not_allowed', so this label is based on the headline only. In the headline, Ukraine's president rejects as 'nonsense' a claim by the US president about who wants to end the war. That is a public, verbal disagreement between the two governments over peace efforts, with the US acting as mediator. There is no hostile action, so I labeled it diplomacy, meaning a disagreement in a diplomatic setting, rather than conflict. Confidence is moderate because I couldn't check the full text, and the sharp wording could also be read as a confrontation.",
+  "read_article": false
+ },
+ "65": {
+  "relation": "conflict",
+  "confidence": 0.8,
+  "evidence": "Headline: \"Hezbollah chief Naim Qassem says 10,000 killed by Israel\"",
+  "rationale": "I couldn't fetch the article (url_not_allowed), so this label is based only on the headline. In it, Hezbollah's leader accuses Israel of killing 10,000 people. That points to armed hostility between Israel and Hezbollah, or Hezbollah's community in Lebanon. The story centres on that confrontation and its death toll, so 'conflict' fits better than co_mention. Confidence is lower because I couldn't read the full text to check who the victims were or what the context was.",
+  "read_article": false
+ },
+ "66": {
+  "relation": "co_mention",
+  "confidence": 0.88,
+  "evidence": "\"Washington’s 65-year streak that has seen bipartisan passage of the National Defense Authorization Act (NDAA) by year-end is on the brink of breaking amid heated opposition to funding the Iran war, raising concerns about chip export controls\"",
+  "rationale": "Only part of the article could be fetched: the headline and opening paragraphs. China and Iran appear separately in it. Iran comes up through the US war with Iran, which is behind the fight over the defence bill. China comes up as the target of US chip export controls. Nothing in the available text describes any interaction or relationship between China and Iran, so this is a co-mention.",
+  "read_article": true
+ },
+ "67": {
+  "relation": "co_mention",
+  "confidence": 0.55,
+  "evidence": "Iran war live: Houthi attack on Saudi power plant causes limited outage",
+  "rationale": "I couldn't read the article because the fetch returned 'url_not_allowed', so this label is based on the headline alone. In the headline, the Houthis carry out the hostile act against Saudi Arabia. Iran appears only in the liveblog's running title ('Iran war live'), not as the attacker. Some readers might treat the Houthis as an Iranian proxy, but the headline doesn't say Iran was behind this attack. So both actors appear, but the headline doesn't show a direct Iran–Saudi Arabia relationship. If the full liveblog tied the attack to Iran, the label could change to conflict.",
+  "read_article": false
+ },
+ "68": {
+  "relation": "diplomacy",
+  "confidence": 0.8,
+  "evidence": "India-Bangladesh Ganga Water Treaty Expires, Renewal Talks Yet To Begin",
+  "rationale": "I couldn't fetch the article because web_fetch returned url_not_allowed, so this label rests on the headline alone. The headline is about a bilateral water-sharing treaty between India and Bangladesh that has expired, with talks to renew it not yet started. Treaties and negotiations between governments are diplomacy. The headline mentions no hostile action, joint operation or trade deal.",
+  "read_article": false
+ },
+ "69": {
+  "relation": "diplomacy",
+  "confidence": 0.85,
+  "evidence": "Modi congratulates Israel’s new Prime Minister Eisenkot, hails India’s ‘enduring friendship’",
+  "rationale": "The article couldn't be fetched (url_not_allowed), so this label is based on the headline alone. The headline describes India's Prime Minister congratulating Israel's new Prime Minister and praising the two countries' 'enduring friendship'. A message of congratulations between heads of government is a diplomatic exchange, not a joint operation or a trade deal. The headline is clear enough to support this label. I can't confirm the details of the leadership change it reports, but that doesn't affect the label, which rests only on what the story says.",
+  "read_article": false
+ },
+ "70": {
+  "relation": "conflict",
+  "confidence": 0.68,
+  "evidence": "Headline: \"UK has new plans to defend UK and Nato from Russian attack, defence chief says\"",
+  "rationale": "I couldn't fetch the article (error: url_not_allowed), so this label is based on the headline alone. The headline describes defence plans to protect Nato against a possible Russian attack. That puts Russia and Nato in a military confrontation, with Russia as the threat and Nato as the alliance being defended. This is a deterrence stance rather than actual fighting, so I've lowered my confidence. Still, the story is about hostility between the two actors, not cooperation or diplomacy, and it isn't just a passing mention of both.",
+  "read_article": false
+ },
+ "71": {
+  "relation": "co_mention",
+  "confidence": 0.6,
+  "evidence": "Kushner: \"No one has more to gain from the demilitarization of Hamas than the people of Gaza, who have experienced firsthand the devastation that has resulted from decades of Hamas extremism and oppression.\" ... \"Hamas has endorsed a roadmap published by the board under which it would give up its weapons.\"",
+  "rationale": "I read the full article. It is mainly about the Trump-led Board of Peace signing a deal with Egypt to train Gaza police under the US plan to demilitarise Gaza. Hamas and the US appear together only in passing. Kushner, the US envoy, criticises Hamas's \"extremism\" while promoting the plan, which is rhetoric rather than any hostile action. The article also notes as background that Hamas has endorsed the Board's disarmament roadmap, which hints at diplomacy, but the story reports no direct new talks, deal or confrontation between Hamas and the US. Because the story isn't about their relationship, I labelled it co_mention. Diplomacy is the next most likely label.",
+  "read_article": true
+ },
+ "72": {
+  "relation": "co_mention",
+  "confidence": 0.93,
+  "evidence": "\"He specifically cited Russia's invasion of Ukraine and US attacks on Iran, saying both actions violated the UN Charter and international law.\"",
+  "rationale": "I read the full article. Ukraine and Iran each come up only as separate victims: Russia attacked Ukraine and the US attacked Iran. Guterres uses both cases to show that major powers are breaking international law. Nothing in the article describes any contact or relationship between Iran and Ukraine. The headline's wording ('Ukraine, Iran attacks') could suggest the two were in conflict with each other, but they weren't.",
+  "read_article": true
+ },
+ "73": {
+  "relation": "co_mention",
+  "confidence": 0.7,
+  "evidence": "\"With more scientists and experts leaving the United States for China this year, we have put together 15 of them whose stories resonated with our readers.\" ... \"Top American doctors are now relocating to China.\"",
+  "rationale": "The article is a year-end list of individual scientists who moved from US institutions to Chinese universities. China and the US are named as the places they left and joined. The article doesn't describe any action between the two governments, such as hostility, joint work, talks or a trade deal. The fetched text was short (a paywalled preview), so this label rests on the intro and first entry. Both countries appear, but the story isn't about their relationship.",
+  "read_article": true
+ },
+ "74": {
+  "relation": "co_mention",
+  "confidence": 0.45,
+  "evidence": "Headline: \"French FM enters Gaza, calls on Israel to lift blockade\"",
+  "rationale": "I couldn't fetch the article (web_fetch returned 'url_not_allowed'), so this label is based on the headline alone. The headline is about France's foreign minister pressing Israel over the Gaza blockade, which is a France–Israel diplomatic story. Hamas isn't in the headline. If the body mentions Hamas, it is probably as background on the Gaza war or ceasefire, not as the subject of the story. So the best guess is co_mention rather than conflict. Confidence is low because I couldn't check the article text.",
+  "read_article": false
+ },
+ "75": {
+  "relation": "economic",
+  "confidence": 0.6,
+  "evidence": "Two Indian companies, their three officials target of U.S. Iran-related sanctions",
+  "rationale": "I couldn't fetch the article (web_fetch returned url_not_allowed), so this label is based on the headline only. The headline says the U.S. sanctioned Indian companies over Iran. U.S. sanctions of this kind usually target trade with Iran, such as buying or shipping Iranian oil or petrochemicals. If so, the India–Iran link here is commercial ties between Indian firms and Iran. India and Iran are not in conflict, and their governments are not negotiating with each other. The hostile action comes from the U.S. against the Indian firms. Confidence is moderate because the headline doesn't confirm what the companies actually did.",
+  "read_article": false
+ }
+}
